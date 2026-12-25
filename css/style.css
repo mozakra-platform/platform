@@ -105,3 +105,12 @@ header.top a.nav.chn{min-width:36px;justify-content:center;padding:4px 8px;borde
 .ansdet>summary{cursor:pointer;font-weight:600;color:var(--pri);font-size:16px}
 .ansdet[open]>summary{margin-bottom:6px}
 .term-en{color:var(--mut);font-size:15px}
+
+/* ===== تظبيط الموبايل ===== */
+@media (max-width:560px){
+  header.top .brand{flex:0 0 100%;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center;margin:0 0 4px}
+  .navs{flex:0 0 100%;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;padding-bottom:4px;gap:2px}
+  .chgroups{flex:0 0 auto;flex-wrap:nowrap}
+  .chgroup{flex:0 0 auto;flex-wrap:nowrap}
+  header.top a.nav{flex:0 0 auto;white-space:nowrap;min-height:40px}
+}
