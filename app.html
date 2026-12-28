@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>مذاكرة — ديمو مترابط</title>
+<title>مذاكرة — منصة البكالوريا</title>
 <style id="css-app">@font-face {
   font-family: 'Cairo';
   font-style: normal;
@@ -387,16 +387,172 @@ body{min-height:100vh}
 .track .tick2{margin-right:auto;color:var(--pri);font-weight:800;font-size:13px;opacity:0;flex:none}
 .track.on .tick2{opacity:1}
 .spec-hint{font-size:10.5px;color:var(--mut);font-weight:600;margin-top:7px;line-height:1.85}
+.su-err a{color:inherit;text-decoration:underline;font-weight:800}
 .su-err{display:none;margin-top:12px;background:#fdecec;color:#a3241b;border-radius:11px;padding:8px 11px;font-size:11.5px;font-weight:700}
 .scard .stag{position:absolute;top:11px;left:12px;font-size:9.5px;font-weight:800;border-radius:99px;padding:2px 7px;background:#f4efe2;color:#7a6b4d;z-index:2}
+#netbar{display:none;position:sticky;top:0;left:0;right:0;z-index:95;background:#7a1f16;color:#fff;font-size:11.5px;font-weight:700;padding:9px 14px;line-height:1.7;text-align:center}
+.pwhint{display:flex;align-items:center;gap:6px;margin-top:8px;font-size:11px;font-weight:700;color:#93a4a2;line-height:1.6}
+.pwhint .pwtick{opacity:0;font-weight:800;transition:opacity .12s}
+.pwhint.on{color:#2f8f4e}
+.pwhint.on .pwtick{opacity:1}
+.netnote{display:none;margin-top:12px;font-size:11.5px;font-weight:700;color:#8a5a12;background:#fdf0e1;border-radius:11px;padding:9px 11px;line-height:1.8}
+.logout{display:flex;align-items:center;color:#b9d2d1;opacity:.7;margin-inline-start:auto}
+.logout:hover{opacity:1}
+.chap .done{font-size:10px;padding:2px 8px;border-radius:8px;background:#eef6f5;color:var(--pri);border:0;font-family:inherit;font-weight:800;cursor:pointer;margin-inline-start:auto}
 .scard .cta{display:flex;align-items:center;justify-content:center;gap:5px;background:#eef6f5;color:var(--pri);border-radius:11px;padding:7px 10px;font-size:11.5px;font-weight:800}
 a.scard{color:inherit;text-decoration:none}
 a.btn,a.gbtn{text-decoration:none}
 .su-note{margin-top:12px;font-size:10.5px;color:var(--mut);font-weight:600;line-height:1.9;background:#f8f3e8;border-radius:12px;padding:9px 11px}
 #view-signup .fcard h2{font-size:18px}
 @media(max-width:820px){#view-signup .acol{padding:22px 14px 26px}}
+
+.eq{display:grid;gap:12px}
+.ehead{display:flex;gap:6px;flex-wrap:wrap}
+.eqtext{font-size:16px;font-weight:800;line-height:1.9;background:#f8f3e8;border-radius:14px;padding:14px 16px;border:1px solid var(--line)}
+.lbl{font-size:11px;font-weight:800;letter-spacing:.4px;color:var(--mut);margin:2px 0 4px}
+.etext{display:block;width:100%;min-height:190px;resize:vertical;border:1px solid var(--line);border-radius:14px;background:#fff;padding:13px 14px;font-family:inherit;font-size:14px;line-height:1.95;color:var(--ink)}
+.etext:focus{outline:none;border-color:#0f6b6e;box-shadow:0 0 0 3px rgba(15,107,110,.1)}
+.etext.ro{min-height:0;background:#f8f3e8;border-style:dashed;white-space:pre-wrap;overflow-wrap:anywhere}
+.mtext{background:#eef7f6;border:1px solid #cfe6e4;border-radius:14px;padding:13px 14px;font-size:14px;line-height:1.95;white-space:pre-wrap;overflow-wrap:anywhere}
+.efoot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.ecount{font-size:11.5px;font-weight:700;color:var(--mut)}
+.ecount.ok{color:#2f8f4e}
+#e-submit[disabled]{opacity:.45;cursor:not-allowed;pointer-events:none;box-shadow:none}
+.ecmp{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.crit{display:grid;gap:8px}
+.critrow{display:flex;align-items:center;gap:10px;width:100%;text-align:right;background:#fff;border:1px solid var(--line);border-radius:13px;padding:11px 12px;font-family:inherit;color:var(--ink);cursor:pointer}
+.critrow .bx{width:22px;height:22px;border-radius:7px;border:1.6px solid #cfc3aa;display:grid;place-items:center;flex:none;font-weight:800;font-size:12px;color:#fff;background:#fff;line-height:1}
+.critrow .ct{font-size:13px;font-weight:600;line-height:1.7;flex:1}
+.critrow .cp{margin-right:auto;font-size:12px;font-weight:800;color:var(--pri);flex:none}
+.critrow.on{border-color:#0f6b6e;background:#f2f8f7}
+.critrow.on .bx{background:#0f6b6e;border-color:#0f6b6e}
+.critrow.lock{cursor:default;opacity:.85}
+.scoreline{display:flex;align-items:center;gap:8px;margin-top:12px;background:linear-gradient(120deg,#0d4447,#0a2f31 60%,#0e5254);color:#eafcfb;border-radius:14px;padding:12px 14px;font-size:13px;font-weight:700}
+.scoreline b{font-size:22px;font-weight:800;margin-inline-start:auto;letter-spacing:.5px}
+.ewarn{background:#fdecec;color:#a3241b;border-radius:13px;padding:11px 13px;font-size:12px;font-weight:700;line-height:1.95;margin-bottom:12px}
+.erow{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px dashed var(--line);font-size:13px;color:inherit}
+.erow:last-child{border:0}
+.erow .eq2{font-weight:700;line-height:1.55}
+.erow .em{font-size:10.5px;color:var(--mut);font-weight:600}
+.erow .est{margin-right:auto;font-size:10.5px;font-weight:800;border-radius:99px;padding:3px 9px;background:#f4efe2;color:#7a6b4d;flex:none}
+.erow .est.done{background:#eaf3f2;color:#0f6b6e}
+
+.tchip{background:#f4efe2;color:#7a6b4d;font-size:10.5px;font-weight:800}
+.tchip.t-recall{background:#eef7f6;color:#0b5d3b}
+.tchip.t-fahm{background:#eaf3f2;color:#0f6b6e}
+.tchip.t-istinbat{background:#fdf0e1;color:#8a5a12}
+.tchip.t-rabt{background:#f3eefc;color:#5b3d8a}
+.tchip.none{background:#fdecec;color:#a3241b}
+.tseg a .cnt{font-size:10px;font-weight:800;opacity:.55;margin-inline-start:4px}
+.eright{display:flex;align-items:center;gap:6px;margin-right:auto;flex:none;flex-wrap:wrap;justify-content:flex-end}
+.elinks{display:flex;align-items:center;gap:7px;background:#f3eefc;color:#5b3d8a;border-radius:11px;padding:8px 11px;font-size:11.5px;font-weight:700;line-height:1.75}
+.scorecard{background:linear-gradient(120deg,#0d4447,#0a2f31 60%,#0e5254);color:#eafcfb;border-radius:18px;padding:16px 18px;margin-top:12px;box-shadow:0 14px 30px -18px rgba(10,47,49,.8)}
+.sc-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.sc-top b{font-size:26px;font-weight:800;margin-inline-start:auto;letter-spacing:.5px}
+.sc-pct{font-size:13px;font-weight:800;opacity:.8}
+.sc-bar{height:8px;border-radius:99px;background:rgba(255,255,255,.16);margin:10px 0 9px;overflow:hidden}
+.sc-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#18a39c,#f3c07a)}
+.scorecard p{font-size:11.5px;line-height:1.9;opacity:.88}
+.critrow{cursor:default}
+.critrow .ct{flex:1}
+.critrow .chits{font-size:10.5px;font-weight:600;color:var(--mut);margin-top:3px;line-height:1.7}
+.critrow .chits.miss{color:#a3241b;opacity:.85}
+.critrow.full{border-color:#2f8f4e;background:#f1f8f3}
+.critrow.full .bx{background:#2f8f4e;border-color:#2f8f4e}
+.critrow.part{border-color:#d9822b;background:#fdf6ee}
+.critrow.part .bx{background:#d9822b;border-color:#d9822b}
+.critrow.none{border-color:#e6dcc8;background:#fdf3f2}
+.critrow.none .bx{background:#c2503f;border-color:#c2503f}
+@media(max-width:820px){.ecmp{grid-template-columns:1fr}.etext{min-height:160px}.eqtext{font-size:15px}.sc-top b{font-size:22px}}
+</style>
+<style id="css-mcq">
+/* ==================== اختيار من متعدد + بنك الأخطاء ==================== */
+.qtop{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.qprog{font-size:11.5px;font-weight:800;color:var(--mut);white-space:nowrap}
+.qbar{flex:1;background:#eee5d4;height:7px;border-radius:99px;overflow:hidden;min-width:70px}
+.qbar i{display:block;height:100%;background:linear-gradient(90deg,#19a8a2,#0f6b6e);border-radius:99px}
+.qtext{font-size:17px;font-weight:800;line-height:1.95;background:#f8f3e8;border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.qopts{display:grid;gap:9px}
+.qwrap{display:grid;gap:10px}
+.qopt{display:flex;align-items:center;gap:11px;width:100%;text-align:right;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-family:inherit;font-size:14px;font-weight:600;line-height:1.8;color:var(--ink);cursor:pointer;transition:border-color .12s,background .12s}
+.qopt:hover{border-color:#c9bc9f}
+.qopt .ol{width:26px;height:26px;border-radius:9px;background:#f4efe2;color:#7a6b4d;display:grid;place-items:center;font-weight:800;font-size:12.5px;flex:none}
+.qopt .ot{flex:1;min-width:0}
+.qopt .om{font-weight:800;font-size:15px;flex:none}
+.qopt.right{border-color:#2f8f4e;background:#f1f8f3}
+.qopt.right .ol{background:#2f8f4e;color:#fff}
+.qopt.right .om{color:#2f8f4e}
+.qopt.wrong{border-color:#c2503f;background:#fdf3f2}
+.qopt.wrong .ol{background:#c2503f;color:#fff}
+.qopt.wrong .om{color:#c2503f}
+.qopt.dim{opacity:.6}
+.qopt[disabled]{cursor:default}
+.fb{border-radius:14px;padding:12px 14px;display:grid;gap:5px}
+.fb.ok{background:#f1f8f3;border:1px solid #cfe6d6}
+.fb.no{background:#fdf3f2;border:1px solid #f3d3ce}
+.fbh{font-size:14px;font-weight:800}
+.fb.ok .fbh{color:#1f7a42}
+.fb.no .fbh{color:#a3241b}
+.fbt{font-size:12.5px;font-weight:700}
+.fbw{font-size:12.5px;line-height:1.9;color:#41585a}
+.fbn{font-size:11px;font-weight:700;color:#a3241b;opacity:.9}
+.qfoot{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.qres{background:linear-gradient(120deg,#0d4447,#0a2f31 60%,#0e5254);color:#eafcfb;border-radius:18px;padding:16px 18px;box-shadow:0 14px 30px -18px rgba(10,47,49,.8)}
+.qres .r1{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.qres b.big{font-size:28px;font-weight:800;margin-inline-start:auto;letter-spacing:.5px}
+.qres p{font-size:11.5px;line-height:1.9;opacity:.88;margin-top:6px}
+.qrev{background:#fff;border:1px solid var(--line);border-radius:14px;padding:11px 13px;display:grid;gap:5px}
+.qrev.r-ok{border-color:#cfe6d6;background:#f8fdf9}
+.qrev.r-no{border-color:#f3d3ce;background:#fefaf9}
+.qrv-h{display:flex;gap:8px;align-items:flex-start}
+.qnum{width:22px;height:22px;border-radius:7px;background:#f4efe2;color:#7a6b4d;display:grid;place-items:center;font-size:11px;font-weight:800;flex:none}
+.qt2{font-size:13px;font-weight:700;line-height:1.7}
+.qrv-m{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:11px}
+.qrv-a{font-size:12px;font-weight:600}
+.qrv-w{font-size:11.5px;color:var(--mut);line-height:1.85}
+.ok2{color:#1f7a42;font-weight:800}
+.no2{color:#a3241b;font-weight:800}
+.mchap{border-top:1px dashed var(--line);padding-top:10px;margin-top:10px}
+.mchap.first{border-top:0;padding-top:0;margin-top:0}
+.mch{display:flex;align-items:center;gap:10px;margin-bottom:5px}
+.mch b{font-size:13.5px;font-weight:800}
+.mch span{font-size:10.5px;color:var(--mut);font-weight:700}
+.mch .btn{margin-inline-start:4px}
+.lrow{display:flex;align-items:center;gap:8px;font-size:11.5px;font-weight:700;color:var(--mut);margin:9px 0 2px}
+.lrow .lnm{color:var(--ink);font-weight:800;font-size:12px}
+.lrow a{margin-inline-start:6px;color:var(--pri);font-weight:800}
+.qrow2{display:flex;align-items:center;gap:9px;padding:8px 0;border-bottom:1px dashed var(--line);color:inherit}
+.qrow2:last-child{border:0}
+.qbody{flex:1;min-width:0;display:grid;gap:3px}
+.qmeta{display:flex;gap:5px;flex-wrap:wrap;align-items:center}
+.frow{display:flex;align-items:center;gap:9px;margin-bottom:12px;flex-wrap:wrap}
+.flab{font-size:11px;font-weight:800;color:var(--mut);flex:none}
+.tplbox{margin-top:14px;background:#f8f3e8;border:1px dashed var(--line);border-radius:14px;padding:12px 14px}
+.tplh{font-size:11px;font-weight:800;color:var(--ink);margin-bottom:6px}
+.tplf{display:grid;gap:4px;margin:2px 0 8px}
+.tplf div{display:flex;align-items:baseline;gap:9px;font-size:11.5px;line-height:1.9}
+.tplf code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;background:#fff;border:1px solid var(--line);border-radius:6px;padding:1px 7px;color:#41585a;min-width:66px;text-align:center;flex:none;direction:ltr}
+.tplf span{font-weight:600;color:#41585a}
+.tpl{margin:0;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px;line-height:1.9;direction:ltr;text-align:left;white-space:pre-wrap;overflow-wrap:anywhere;color:#41585a}
+.erow2{display:grid;gap:5px;padding:11px 0;border-bottom:1px dashed var(--line)}
+.erow2:last-child{border:0}
+.erw-h{display:flex;gap:8px;align-items:flex-start}
+.erw-m{display:flex;gap:5px;flex-wrap:wrap;align-items:center;font-size:10.5px;font-weight:700;color:var(--mut)}
+.erw-a{font-size:12px;font-weight:600}
+.erw-w{font-size:11.5px;color:var(--mut);line-height:1.85}
+.erw-f{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:2px}
+.cntbad{background:#fdecec;color:#a3241b;border-radius:99px;padding:2px 9px;font-size:10.5px;font-weight:800;flex:none}
+.okbad{background:#eaf3f2;color:#0b5d3b;border-radius:99px;padding:2px 9px;font-size:10.5px;font-weight:800;flex:none}
+.wide2{width:100%;justify-content:center;height:44px}
+@media(max-width:820px){
+  .qtext{font-size:15px;padding:12px 13px}
+  .qopt{font-size:13px;padding:11px 12px}
+  .qres b.big{font-size:24px}
+  .wide2{height:42px}
+}
 </style>
 </head><body>
+<div id="netbar"></div>
 <div class="pickmask"></div>
 <section class="view active" id="view-login">
 <div class="auth">
@@ -421,13 +577,13 @@ a.btn,a.gbtn{text-decoration:none}
       </div>
       <div class="fcard">
         <h2>تسجيل الدخول</h2>
-        <div class="sub">بموبايلك وكلمة السر، أو بجوجل</div>
+        <div class="sub">بموبايلك وكلمة السر</div>
 
         <div class="fld" id="f-phone">
           <label>رقم الموبايل</label>
           <div class="inbox">
             <span class="pfx" dir="ltr">+20</span>
-            <input type="tel" inputmode="numeric" placeholder="1XX XXX XXXX" style="direction:ltr;text-align:right">
+            <input id="li-phone" type="tel" inputmode="numeric" placeholder="1XX XXX XXXX" style="direction:ltr;text-align:right">
           </div>
         </div>
 
@@ -435,22 +591,19 @@ a.btn,a.gbtn{text-decoration:none}
           <label>كلمة السر</label>
           <div class="inbox">
             <svg class="ico" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
-            <input type="password" placeholder="••••••••">
+            <input id="li-pass" type="password" placeholder="••••••••">
             <button class="eye" type="button"><svg class="ico" viewBox="0 0 24 24"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
           </div>
         </div>
 
-        <a class="btn acc wide" href="#mowadi" data-go="mowadi">دخول</a>
+        <div class="su-err" id="li-err"></div>
+        <a class="btn acc wide" id="li-submit" href="#mowadi" data-go="mowadi">دخول</a>
 
-        <div class="divider">أو</div>
-
-        <a class="gbtn" href="#mowadi" data-go="mowadi">
-          <svg viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.5l6.7-6.7C35.6 2.5 30.2 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.8 6.1C12.3 13.2 17.6 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-2.8-.4-4.1H24v8.4h12.5c-.3 2.1-1.6 5.2-4.6 7.3l7.5 5.8c4.4-4.1 6.7-10.1 6.7-17.4z"/><path fill="#FBBC05" d="M10.4 28.7c-.5-1.5-.8-3.1-.8-4.7s.3-3.2.8-4.7l-7.8-6.1C.9 16.4 0 20.1 0 24s.9 7.6 2.6 10.8l7.8-6.1z"/><path fill="#34A853" d="M24 48c6.2 0 11.5-2 15.3-5.6l-7.5-5.8c-2 1.4-4.7 2.4-7.8 2.4-6.4 0-11.7-3.7-13.6-8.8l-7.8 6.1C6.5 42.6 14.6 48 24 48z"/></svg>
-          ادخل بجوجل
-        </a>
+        
 
         <a class="forgot" data-open="forgot">نسيت كلمة السر؟</a>
       </div>
+      <div class="netnote" id="li-net"></div>
       <div class="newacc">معندكش حساب؟ <a href="#signup" data-go="signup">سجّل</a></div>
       <div class="legal">بياناتك محفوظة، ومش بتتشارك مع حد.</div>
     </div>
@@ -481,7 +634,7 @@ a.btn,a.gbtn{text-decoration:none}
       </div>
       <div class="fcard">
         <h2>تسجيل الدخول</h2>
-        <div class="sub">بموبايلك وكلمة السر، أو بجوجل</div>
+        <div class="sub">بموبايلك وكلمة السر</div>
 
         <div class="fld">
           <label>رقم الموبايل</label>
@@ -502,15 +655,9 @@ a.btn,a.gbtn{text-decoration:none}
 
         <button class="btn acc wide">دخول</button>
 
-        <div class="divider">أو</div>
-
-        <button class="gbtn">
-          <svg viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.5l6.7-6.7C35.6 2.5 30.2 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.8 6.1C12.3 13.2 17.6 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-2.8-.4-4.1H24v8.4h12.5c-.3 2.1-1.6 5.2-4.6 7.3l7.5 5.8c4.4-4.1 6.7-10.1 6.7-17.4z"/><path fill="#FBBC05" d="M10.4 28.7c-.5-1.5-.8-3.1-.8-4.7s.3-3.2.8-4.7l-7.8-6.1C.9 16.4 0 20.1 0 24s.9 7.6 2.6 10.8l7.8-6.1z"/><path fill="#34A853" d="M24 48c6.2 0 11.5-2 15.3-5.6l-7.5-5.8c-2 1.4-4.7 2.4-7.8 2.4-6.4 0-11.7-3.7-13.6-8.8l-7.8 6.1C6.5 42.6 14.6 48 24 48z"/></svg>
-          ادخل بجوجل
-        </a>
-
         <a class="forgot">نسيت كلمة السر؟</a>
       </div>
+      <div class="netnote" id="li-net"></div>
       <div class="newacc">معندكش حساب؟ <a href="#signup" data-go="signup">سجّل</a></div>
       <div class="legal">بياناتك محفوظة، ومش بتتشارك مع حد.</div>
     </div>
@@ -548,14 +695,14 @@ a.btn,a.gbtn{text-decoration:none}
 <div class="auth">
   <section class="apanel">
     <div class="abrand"><div class="mark">م</div><div><b>مذاكرة</b><span>منصة مذاكرة للبكالوريا</span></div></div>
-    <h3>اختار مسارك، وموادك الأربعة تظهر لوحدها.</h3>
-    <p class="lead">كل مسار ليه مادة تخصص واحدة. مع العربي واللغة الأولى والتاريخ، بيتكوّن جدولك من أربع مواد بالظبط.</p>
+    <h3>اختار صفك، وموادك تظهر لوحدها.</h3>
+    <p class="lead">أولى ثانوي ليها ست مواد من غير مسار. تانية بكالوريا ليها أربع مواد، ومادة تخصص واحدة حسب مسارك.</p>
     <div class="afeat">
-      <div><i><svg class="ico" viewBox="0 0 24 24"><path d="M4 5h7v15H4zM13 5h7v15h-7z"/></svg></i>أربع مواد بس، من غير مواد زيادة</div>
+      <div><i><svg class="ico" viewBox="0 0 24 24"><path d="M4 5h7v15H4zM13 5h7v15h-7z"/></svg></i>موادك حسب صفك، من غير مواد زيادة</div>
       <div><i><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 10h18M8 2v4M16 2v4"/></svg></i>الخطة اليومية على موادك الأربعة</div>
       <div><i><svg class="ico" viewBox="0 0 24 24"><path d="M8 21h8M12 17v4"/><path d="M17 4H7v5a5 5 0 0 0 10 0z"/></svg></i>ترتيبك في كل مادة وفي المجموع</div>
     </div>
-    <div class="foot"><svg class="ico" viewBox="0 0 24 24" style="width:13px;height:13px"><path d="M12 3 3 7v5c0 5 4 8 9 9 5-1 9-4 9-9V7z"/></svg>تانية بكالوريا · أربع مسارات</div>
+    <div class="foot"><svg class="ico" viewBox="0 0 24 24" style="width:13px;height:13px"><path d="M12 3 3 7v5c0 5 4 8 9 9 5-1 9-4 9-9V7z"/></svg>أولى وتانية ثانوي</div>
   </section>
 
   <section class="acol">
@@ -592,9 +739,18 @@ a.btn,a.gbtn{text-decoration:none}
             <input id="su-pass" type="password" placeholder="••••••••" autocomplete="new-password">
             <button class="eye" type="button"><svg class="ico" viewBox="0 0 24 24"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
           </div>
+          <div class="pwhint" id="su-pwhint"><span class="pwtick">✓</span>٨ حروف على الأقل</div>
         </div>
 
         <div class="fld">
+          <label>اختيار الصف</label>
+          <div class="tracks" id="grades">
+            <button type="button" class="track" data-grade="g1"><span class="trbadge" style="background:#0f6b6e">١</span><span class="trtxt"><b>أولى ثانوي</b><span>ست مواد، من غير مسار</span></span><span class="tick2">✓</span></button>
+            <button type="button" class="track" data-grade="g2"><span class="trbadge" style="background:#22307a">٢</span><span class="trtxt"><b>تانية بكالوريا</b><span>أربع مواد، ومسار واحد</span></span><span class="tick2">✓</span></button>
+          </div>
+        </div>
+
+        <div class="fld" id="track-fld">
           <label>اختيار المسار</label>
           <div class="tracks" id="tracks">
             <button type="button" class="track" data-track="med"><span class="trbadge" style="background:#22307a">ط</span><span class="trtxt"><b>مسار الطب وعلوم الحياة</b><span>الفيزياء أو الرياضيات</span></span><span class="tick2">✓</span></button>
@@ -604,7 +760,7 @@ a.btn,a.gbtn{text-decoration:none}
           </div>
         </div>
 
-        <div class="fld">
+        <div class="fld" id="spec-fld">
           <label>اختيار مادة التخصص</label>
           <div class="tracks" id="specbox"></div>
           <div class="spec-hint" id="spec-hint"></div>
@@ -612,7 +768,7 @@ a.btn,a.gbtn{text-decoration:none}
 
         <div class="su-err" id="su-err"></div>
         <a class="btn acc wide" id="su-submit" href="#mowadi">إنشاء الحساب</a>
-        <div class="su-note">هتدرس ٤ مواد: اللغة العربية، اللغة الأجنبية الأولى، التاريخ، ومادة التخصص. الثقافة المالية مادة مُقررة بره المجموع، والتربية الرياضية نشاط إجباري.</div>
+        <div class="su-note" id="su-note">هتدرس ٤ مواد: اللغة العربية، اللغة الأجنبية الأولى، التاريخ، ومادة التخصص. الثقافة المالية مادة مُقررة بره المجموع، والتربية الرياضية نشاط إجباري.</div>
       </div>
       <div class="newacc">عندك حساب؟ <a href="#login" data-go="login">ادخل</a></div>
       <div class="legal">بياناتك محفوظة، ومش بتتشارك مع حد.</div>
@@ -623,6 +779,11 @@ a.btn,a.gbtn{text-decoration:none}
 
 <div id="app"></div>
 <script>
+var GRADES=[
+ {key:'g1', name:'أولى ثانوي'},
+ {key:'g2', name:'تانية بكالوريا'}
+];
+
 var TRACKS=[
  {key:'med', name:'مسار الطب وعلوم الحياة', short:'الطب وعلوم الحياة', tiny:'الطب', specs:['physics','math'], ico:'M12 3v18M5 8l7-5 7 5'},
  {key:'eng', name:'مسار الهندسة وعلوم الحاسب', short:'الهندسة وعلوم الحاسب', tiny:'الهندسة والحاسب', specs:['chem','cs'], ico:'M4 19V9M10 19V5M16 19v-6M22 19H2'},
@@ -633,57 +794,57 @@ var TRACKS=[
 var SUBJECTS={
  ar:{name:'اللغة العربية', short:'عربي', badge:'ع', color:'#0f6b6e', cover:'c1', tag:'إجباري',
   chapters:[{n:'القراءة والنصوص',l:4,d:4},{n:'الصرف',l:4,d:2},{n:'النحو',l:4,d:4},{n:'البلاغة',l:4,d:2}],
-  today:{code:'٢-٣',title:'الممنوع من الصرف',ch:'الفصل التاني',q:10},
+  today:{code:'٢-٣',title:'الممنوع من الصرف',ch:'الفصل التاني',q:10}, li:[1,2],
   reviews:[['الهمزة المتوسطة',4],['الممنوع من الصرف',3],['التمييز بين الحال والصفة',2]],
   act:[26,40,34,52,30,64,22], pts:240, rank:[8,112], hi:5, rev:3},
  en:{name:'اللغة الأجنبية الأولى', short:'إنجليزي', badge:'إ', color:'#6b2fa0', cover:'c3', tag:'إجباري',
   chapters:[{n:'Unit 1 — School Life',l:4,d:4},{n:'Unit 2 — Travel',l:4,d:4},{n:'Unit 3 — Reading',l:4,d:3},{n:'Unit 4 — Writing',l:4,d:0}],
-  today:{code:'Unit 3',title:'Reading practice',ch:'الوحدة التالتة',q:12},
+  today:{code:'Unit 3',title:'Reading practice',ch:'الوحدة التالتة',q:12}, li:[2,0],
   reviews:[['Present perfect vs past simple',3],['Unit 2 vocabulary',2],['Reported speech',1]],
   act:[34,28,46,30,52,38,24], pts:200, rank:[10,104], hi:3, rev:2},
  hi:{name:'التاريخ', short:'تاريخ', badge:'ت', color:'#a33a12', cover:'c4', tag:'إجباري',
   chapters:[{n:'الحملة الفرنسية',l:4,d:3},{n:'محمد علي',l:4,d:0},{n:'الثورة العرابية',l:4,d:0},{n:'الاحتلال البريطاني',l:4,d:0}],
-  today:{code:'١-٤',title:'الحملة الفرنسية على مصر',ch:'الفصل الأول',q:8},
+  today:{code:'١-٤',title:'الحملة الفرنسية على مصر',ch:'الفصل الأول',q:8}, li:[0,3],
   reviews:[['تواريخ الحملة الفرنسية',4],['أسباب الثورة العرابية',3],['معاهدة ١٩٣٦',1]],
   act:[18,26,14,34,20,44,12], pts:180, rank:[10,96], hi:1, rev:2},
  physics:{name:'الفيزياء', short:'فيزياء', badge:'ف', color:'#22307a', cover:'c2', tag:'تخصص',
   chapters:[{n:'الحركة في بعد واحد',l:4,d:3},{n:'قوانين نيوتن',l:4,d:2},{n:'الشغل والطاقة',l:4,d:1},{n:'الكهربية الساكنة',l:4,d:0}],
-  today:{code:'٢-١',title:'قانون نيوتن التاني',ch:'الفصل التاني',q:9},
+  today:{code:'٢-١',title:'قانون نيوتن التاني',ch:'الفصل التاني',q:9}, li:[1,0],
   reviews:[['تطبيق قانون نيوتن التاني',3],['الفرق بين الإزاحة والمسافة',2],['وحدات القياس في الحركة',1]],
   act:[22,36,28,44,26,58,20], pts:260, rank:[7,134], hi:2, rev:2},
  math:{name:'الرياضيات', short:'رياضيات', badge:'ر', color:'#22307a', cover:'c2', tag:'تخصص',
   chapters:[{n:'الدوال والنهايات',l:4,d:4},{n:'الاشتقاق',l:4,d:3},{n:'تطبيقات التفاضل',l:4,d:2},{n:'المتتابعات',l:4,d:1}],
-  today:{code:'٢-٣',title:'قواعد الاشتقاق',ch:'الفصل التاني',q:11},
+  today:{code:'٢-٣',title:'قواعد الاشتقاق',ch:'الفصل التاني',q:11}, li:[1,2],
   reviews:[['قاعدة السلسلة',3],['النهايات عند نقطة',2],['إشارة المشتقة الأولى',2]],
   act:[30,42,26,50,34,62,24], pts:300, rank:[5,121], hi:4, rev:3},
  chem:{name:'الكيمياء', short:'كيمياء', badge:'ك', color:'#22307a', cover:'c2', tag:'تخصص',
   chapters:[{n:'بنية الذرة',l:4,d:3},{n:'الجدول الدوري',l:4,d:2},{n:'الروابط الكيميائية',l:4,d:2},{n:'التفاعلات والحسابات',l:4,d:0}],
-  today:{code:'٣-١',title:'الرابطة الأيونية',ch:'الفصل التالت',q:10},
+  today:{code:'٣-١',title:'الرابطة الأيونية',ch:'الفصل التالت',q:10}, li:[2,0],
   reviews:[['توزيع الإلكترونات',3],['الفرق بين الرابطة الأيونية والتساهمية',2],['حساب الكتلة المولية',1]],
   act:[24,32,38,30,46,40,18], pts:240, rank:[9,118], hi:2, rev:2},
  cs:{name:'البرمجة والذكاء الاصطناعي', short:'برمجة وذكاء اصطناعي', badge:'ب', color:'#22307a', cover:'c2', tag:'تخصص',
   chapters:[{n:'مقدمة في البرمجة',l:5,d:5},{n:'التفكير الحسابي',l:5,d:3},{n:'المتغيرات والدوال',l:5,d:1},{n:'مقدمة في الذكاء الاصطناعي',l:5,d:0}],
-  today:{code:'٣-٢',title:'المتغيرات والدوال في بايثون',ch:'الفصل التالت',q:12},
+  today:{code:'٣-٢',title:'المتغيرات والدوال في بايثون',ch:'الفصل التالت',q:12}, li:[2,1],
   reviews:[['الدالة بترجّع None',3],['الفرق بين = و ==',2],['ترتيب الـ indentation',1]],
   act:[30,44,22,58,36,72,18], pts:320, rank:[3,89], hi:4, rev:3},
  acc:{name:'المحاسبة', short:'محاسبة', badge:'ح', color:'#22307a', cover:'c2', tag:'تخصص',
   chapters:[{n:'الدورة المحاسبية',l:4,d:4},{n:'دفتر اليومية',l:4,d:3},{n:'الحسابات الختامية',l:4,d:1},{n:'القوائم المالية',l:4,d:0}],
-  today:{code:'٢-١',title:'تسجيل القيود في اليومية',ch:'الفصل التاني',q:9},
+  today:{code:'٢-١',title:'تسجيل القيود في اليومية',ch:'الفصل التاني',q:9}, li:[1,0],
   reviews:[['الفرق بين المدين والدائن',3],['ترحيل القيود',2],['ميزان المراجعة',1]],
   act:[20,34,28,40,24,52,16], pts:280, rank:[6,96], hi:3, rev:2},
  bm:{name:'إدارة الأعمال', short:'إدارة أعمال', badge:'أ', color:'#22307a', cover:'c2', tag:'تخصص',
   chapters:[{n:'مقدمة في إدارة الأعمال',l:4,d:3},{n:'التخطيط والتنظيم',l:4,d:2},{n:'الموارد البشرية',l:4,d:1},{n:'التسويق',l:4,d:1}],
-  today:{code:'٣-١',title:'وظائف الإدارة',ch:'الفصل التالت',q:8},
+  today:{code:'٣-١',title:'وظائف الإدارة',ch:'الفصل التالت',q:8}, li:[2,0],
   reviews:[['أنواع التخطيط',3],['هيكل التنظيم',2],['عناصر المزيج التسويقي',2]],
   act:[16,28,22,36,30,48,14], pts:260, rank:[8,88], hi:2, rev:3},
  psy:{name:'علم النفس', short:'علم النفس', badge:'ن', color:'#22307a', cover:'c2', tag:'تخصص',
   chapters:[{n:'مقدمة في علم النفس',l:4,d:4},{n:'الإدراك والانتباه',l:4,d:3},{n:'الدافعية والانفعال',l:4,d:2},{n:'الشخصية',l:4,d:1}],
-  today:{code:'٢-٢',title:'الانتباه وأنواعه',ch:'الفصل التاني',q:10},
+  today:{code:'٢-٢',title:'الانتباه وأنواعه',ch:'الفصل التاني',q:10}, li:[1,1],
   reviews:[['الفرق بين الإدراك والإحساس',3],['أنواع الانتباه',2],['نظريات الشخصية',1]],
   act:[26,38,30,42,28,56,20], pts:300, rank:[4,103], hi:3, rev:2},
  fl2:{name:'اللغة الأجنبية الثانية', short:'لغة تانية', badge:'٢', color:'#22307a', cover:'c2', tag:'تخصص',
   chapters:[{n:'التعريف بالنفس',l:4,d:3},{n:'الحياة اليومية',l:4,d:2},{n:'المدرسة والدراسة',l:4,d:2},{n:'السفر',l:4,d:0}],
-  today:{code:'٢-١',title:'الحياة اليومية',ch:'الوحدة التانية',q:9},
+  today:{code:'٢-١',title:'الحياة اليومية',ch:'الوحدة التانية',q:9}, li:[1,0],
   reviews:[['أدوات التعريف',3],['تصريف الأفعال',2],['المفردات اليومية',1]],
   act:[22,30,26,38,32,50,18], pts:220, rank:[11,127], hi:2, rev:2}
 };
@@ -693,11 +854,1406 @@ var EXTRA=[
  {name:'التربية الرياضية', note:'نشاط إجباري · مش مادة في المجموع', ico:'M12 3 3 7v5c0 5 4 8 9 9 5-1 9-4 9-9V7z'}
 ];
 
-var BOARD=[
- ['سارة عبد الله',1480],['يوسف الشريف',1395],['نور الدين',1210],['مريم فؤاد',1120],
- ['أحمد سمير',1050],['كريم مصطفى',985],['محمد',940],['هنا محمود',905],
- ['عمر خالد',870],['سلمى عادل',820]
+
+SUBJECTS.math1={name:'الرياضيات', short:'رياضيات', badge:'ر', color:'#22307a', cover:'c2', tag:'إجباري',
+  chapters:[], today:null, li:null};
+SUBJECTS.sci1={name:'العلوم المتكاملة', short:'علوم متكاملة', badge:'م', color:'#0b5d3b', cover:'c5', tag:'إجباري',
+  chapters:[], today:null, li:null};
+SUBJECTS.phi1={name:'الفلسفة والمنطق', short:'فلسفة ومنطق', badge:'ف', color:'#6b1530', cover:'c6', tag:'إجباري',
+  chapters:[], today:null, li:null};
+
+var EXTRA_G1=[
+ {name:'التربية الدينية', note:'مادة مُقررة · مش بتتحسب في المجموع', ico:'M12 3v18M5 8l7-5 7 5'},
+ {name:'اللغة الأجنبية الثانية', note:'مادة مُقررة · مش بتتحسب في المجموع', ico:'M4 5h7v15H4zM13 5h7v15h-7z'},
+ {name:'البرمجة والذكاء الاصطناعي', note:'مادة مُقررة · مش بتتحسب في المجموع', ico:'M4 19V9M10 19V5M16 19v-6M22 19H2'},
+ {name:'التربية الرياضية', note:'نشاط إجباري · مش مادة في المجموع', ico:'M12 3 3 7v5c0 5 4 8 9 9 5-1 9-4 9-9V7z'}
 ];
+
+/* لوحة الشرف بتتبني من الحسابات الحقيقية بس.
+   ممنوع نحط أسماء أو درجات وهمية هنا: BOARD بتفضل فاضية. */
+var BOARD=[];
+
+/* ==================== بنك الأسئلة المقالية ====================
+   اكتب الأسئلة هنا تحت. كل سؤال بالشكل ده بالظبط:
+
+   ESSAYS.ar.push({
+     id:'ar-e1',          // كود فريد للسؤال، ميتكررش
+     ch:0,                // رقم الفصل (يبدأ من ٠) زي ما هو في فصول المادة
+     type:'fahm',         // تذكّر=recall / فهم=fahm / استنتاج=istinbat / ربط=rabt
+     q:'نص السؤال زي ما هو في الكتاب',
+     ref:'ص ٤٧',          // مرجع الصفحة
+     diff:'متوسط',        // سهل / متوسط / صعب
+     total:10,            // درجة السؤال كاملة
+     model:'الإجابة النموذجية بالكامل — اكتبها واسعة وغنية بكل الأفكار',
+     crit:[               // من ٣ لـ ٥ معايير، ومجموع p لازم يساوي total
+       {t:'المعيار الأول', p:4, terms:['فكرة','فكرة']},   // terms اختياري
+       {t:'المعيار التاني', p:3},
+       {t:'المعيار التالت', p:3}
+     ]
+   });
+
+   - الإجابة النموذجية اكتبها واسعة وغنية: كل ما فيها أفكار أكتر، التقدير الآلي
+     بيبقى أدق، لأن المنصة بتستخرج الأفكار من نص الإجابة نفسها.
+   - terms اختياري: لو حابب تثبّت ٣ لـ ٥ كلمات لازم تكون في إجابة الطالب
+     للمعيار ده، اكتبها بين علامتين قوسين زي المثال. لو سبتها فاضية،
+     المنصة بتستخرج الأفكار من نص المعيار ومن الإجابة النموذجية.
+   - سؤال «ربط بين الدروس» تقدر تضيف links:['اسم الدرس التاني'] وهتظهر مع السؤال.
+   - كل سؤال اختيار من متعدد هياخد نفس الحقل type كمان.
+
+   مفاتيح المواد: ar, en, hi, physics, math, chem, cs, acc, bm, psy, fl2
+   وأولى ثانوي: math1, sci1, phi1
+   لو مجموع درجات المعايير مش مساوي total، المنصة هتطلع شريط أحمر
+   فوق بنك الأسئلة باسم السؤال، ومش هتسيب المشكلة تعدي.
+   ============================================================ */
+var QTYPES=[
+ {key:'recall',name:'تذكّر',note:'حقائق وتواريخ وتعريفات'},
+ {key:'fahm',name:'فهم',note:'شرح وتفسير بأسلوبك'},
+ {key:'istinbat',name:'استنتاج',note:'تطلع نتيجة من معطيات'},
+ {key:'rabt',name:'ربط بين الدروس',note:'توصل درس بدرس تاني'}
+];
+var ESSAYS={ar:[],en:[],hi:[],physics:[],math:[],chem:[],cs:[],acc:[],bm:[],psy:[],fl2:[],math1:[],sci1:[],phi1:[]};
+
+/* ==================== بنك أسئلة الاختيار من متعدد ====================
+   اكتب الأسئلة هنا تحت. كل سؤال بالشكل ده بالظبط:
+
+   MCQ.ar.push({
+     id:'ar-m1',          // كود فريد للسؤال، ميتكررش في أي مادة
+     ch:0,                // رقم الفصل (يبدأ من ٠) زي ما هو في فصول المادة
+     lesson:0,            // رقم الدرس جوه الفصل (يبدأ من ٠)
+     type:'fahm',         // تذكّر=recall / فهم=fahm / استنتاج=istinbat / ربط=rabt
+     diff:'متوسط',        // سهل / متوسط / صعب
+     q:'نص السؤال',
+     options:['اختيار ١','اختيار ٢','اختيار ٣','اختيار ٤'],   // أربعة بالظبط
+     correct:0,           // رقم الاختيار الصح، يبدأ من ٠ (يعني الأول)
+     ref:'ص ٤٧',          // مرجع الصفحة
+     why:'سطر واحد يوضّح ليه الإجابة دي صح'   // بيظهر للطالب بعد ما يجاوب
+   });
+
+   - أربعة اختيارات بالظبط، و correct لازم يكون من ٠ لـ ٣.
+   - سؤال «ربط بين الدروس» بياخد links:['اسم الدرس التاني'] زي المقالي،
+     وأسماء الدروس دي هي اللي بتظهر مع السؤال.
+   - رقم الفصل لازم يكون موجود في فصول المادة، ورقم الدرس جوه الفصل.
+   - أي سؤال ناقص أو غلط بيمنع عرض البنك، وبيطلع شريط أحمر فوق الشاشة
+     باسم السؤال — مش بنسيب سؤال بايظ يوصل للطالب.
+   - البنك بينزل فاضي عن قصد: مفيش أسئلة مخترعة. المحتوى بييجي من المؤلف.
+
+   مفاتيح المواد: ar, en, hi, physics, math, chem, cs, acc, bm, psy, fl2
+   وأولى ثانوي: math1, sci1, phi1
+   ============================================================ */
+var MCQ={ar:[],en:[],hi:[],physics:[],math:[],chem:[],cs:[],acc:[],bm:[],psy:[],fl2:[],math1:[],sci1:[],phi1:[]};
+var DIFFS=['سهل','متوسط','صعب'];
+var AR_MONTHS=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+
+/* ============================================================
+   Store — Supabase-backed accounts + progress.
+   The only module that touches the network or storage.
+   Screens read the in-memory cache synchronously and never
+   talk to fetch/localStorage themselves.
+   ============================================================ */
+var Store=(function(){
+  var CFG={url:'https://ysxbocbfhzxveilvgahl.supabase.co',key:'sb_publishable_9yf5vyebLdLwlsxGpNg5yA_l8oWHval'};
+  var KS={ses:'mozakra.session',prof:'mozakra.profile',prog:'mozakra.progress',pend:'mozakra.pending'};
+  var session=null, profile=null, progress=null, netDown=false, busy=false;
+
+  function read(k){try{var v=localStorage.getItem(k);return v?JSON.parse(v):null;}catch(e){return null;}}
+  function write(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+  function drop(k){try{localStorage.removeItem(k);}catch(e){}}
+
+  function normPhone(p){
+    var d=String(p==null?'':p).replace(/[^0-9+]/g,'').replace(/^\+/,'');
+    if(d.indexOf('0020')===0){d=d.slice(4);}
+    else if(d.indexOf('20')===0&&d.length>10){d=d.slice(2);}
+    d=d.replace(/^0+/,'');
+    return d;
+  }
+  function emptyProgress(){return {opened:{},lessons:{},points:{},answers:[],essays:{},mcq:{},updated:0};}
+  function norm(p){
+    p=p&&typeof p==='object'?p:emptyProgress();
+    p.opened=p.opened||{};p.lessons=p.lessons||{};p.points=p.points||{};p.answers=p.answers||[];p.essays=p.essays||{};p.mcq=p.mcq||{};
+    return p;
+  }
+
+  function api(path,opt){
+    opt=opt||{};
+    var headers={'apikey':CFG.key,'Content-Type':'application/json'};
+    if(opt.auth!==false){
+      headers['Authorization']='Bearer '+(opt.token||(session&&session.access_token)||CFG.key);
+    }
+    if(opt.prefer){headers['Prefer']=opt.prefer;}
+    return fetch(CFG.url+path,{
+      method:opt.method||'GET',
+      headers:headers,
+      body:opt.body?JSON.stringify(opt.body):undefined
+    }).then(function(res){
+      return res.text().then(function(t){
+        var data=null;
+        try{data=t?JSON.parse(t):null;}catch(e){data=t;}
+        netDown=false;
+        return {ok:res.ok,status:res.status,data:data};
+      });
+    }).catch(function(){
+      netDown=true;
+      return {ok:false,status:0,data:null,offline:true};
+    });
+  }
+
+  /* ---------- session ---------- */
+  function saveSession(s){
+    session={access_token:s.access_token,refresh_token:s.refresh_token,
+             expires_at:Date.now()+((s.expires_in||3600)*1000),
+             user_id:(s.user&&s.user.id)||s.user_id};
+    write(KS.ses,session);
+  }
+  function clearLocal(){
+    session=null;profile=null;progress=null;
+    drop(KS.ses);drop(KS.prof);drop(KS.prog);
+  }
+  function refresh(){
+    if(!session||!session.refresh_token){return Promise.resolve(false);}
+    return api('/auth/v1/token?grant_type=refresh_token',{method:'POST',auth:false,
+      body:{refresh_token:session.refresh_token}}).then(function(r){
+      if(r.ok&&r.data&&r.data.access_token){saveSession(r.data);return true;}
+      if(r.status===0){return false;}
+      clearLocal();
+      return false;
+    });
+  }
+
+  /* ---------- profile + progress ---------- */
+  function loadProfile(){
+    if(!session){return Promise.resolve(false);}
+    return api('/rest/v1/profiles?select=*&user_id=eq.'+session.user_id).then(function(r){
+      if(r.ok&&r.data&&r.data.length){
+        profile={user_id:r.data[0].user_id,name:r.data[0].name,phone:r.data[0].phone,grade:r.data[0].grade||'g2',track:r.data[0].track||'',spec:r.data[0].spec||''};
+        write(KS.prof,profile);
+        drop(KS.pend);
+        return true;
+      }
+      return false;
+    });
+  }
+  function loadProgress(){
+    if(!session){return Promise.resolve(false);}
+    return api('/rest/v1/progress?select=data,updated_at&user_id=eq.'+session.user_id).then(function(r){
+      if(r.ok&&r.data&&r.data.length){
+        progress=norm(r.data[0].data);
+        write(KS.prog,progress);
+        return true;
+      }
+      if(r.ok&&r.data&&!r.data.length){
+        progress=progress||emptyProgress();
+        return upsertProgress();
+      }
+      return false;
+    });
+  }
+  function upsertProfile(){
+    if(!session||!profile){return Promise.resolve(false);}
+    return api('/rest/v1/profiles?on_conflict=user_id',{method:'POST',prefer:'resolution=merge-duplicates,return=minimal',
+      body:[{user_id:session.user_id,name:profile.name,phone:profile.phone,grade:profile.grade,track:profile.track||null,spec:profile.spec||null}]})
+      .then(function(r){return r.ok;});
+  }
+  function upsertProgress(){
+    if(!session||!progress){return Promise.resolve(false);}
+    progress.updated=Date.now();
+    return api('/rest/v1/progress?on_conflict=user_id',{method:'POST',prefer:'resolution=merge-duplicates,return=minimal',
+      body:[{user_id:session.user_id,data:progress,updated_at:new Date().toISOString()}]})
+      .then(function(r){
+        if(r.ok){write(KS.prog,progress);}
+        return r.ok;
+      });
+  }
+
+  var syncTimer=null, syncPending=false;
+  function scheduleSync(){
+    write(KS.prog,progress);
+    if(syncTimer){return;}
+    syncTimer=setTimeout(function(){
+      syncTimer=null;
+      upsertProgress().then(function(ok){
+        syncPending=!ok;
+        if(!ok&&netDown&&window.onStoreOffline){window.onStoreOffline();}
+      });
+    },400);
+  }
+
+  /* ---------- auth ---------- */
+  function errCode(r){
+    if(r.offline){return 'offline';}
+    var d=r.data||{};
+    return ((d.error_code||d.code||d.msg||'')+'').toLowerCase();
+  }
+  function mapError(r){
+    if(r.offline){return 'مفيش اتصال بالسيرفر. اتأكد من النت وجرّب تاني.';}
+    var d=r.data||{}, code=(d.error_code||d.code||d.msg||'')+'';
+    if(code.indexOf('email_not_confirmed')>=0||code.indexOf('Email not confirmed')>=0){
+      return 'الحساب محتاج تأكيد الإيميل قبل الدخول. الحساب ده لسه مش مفعّل على السيرفر.';
+    }
+    if(code.indexOf('invalid_credentials')>=0||code.indexOf('Invalid login')>=0||code.indexOf('invalid_grant')>=0){
+      return 'الرقم أو كلمة السر غلط. لو معندكش حساب، اضغط سجّل';
+    }
+    if(code.indexOf('user_already_exists')>=0||code.indexOf('already registered')>=0){
+      return 'الرقم ده معمول عليه حساب. ادخل بيه بدل ما تعمل حساب جديد.';
+    }
+    if(code.indexOf('weak_password')>=0||code.indexOf('Password should')>=0){
+      return 'كلمة السر ضعيفة. خليها ٦ حروف أو أرقام على الأقل.';
+    }
+    if(code.indexOf('rate limit')>=0||code.indexOf('over_email_send_rate_limit')>=0){
+      return 'محاولات كتير في وقت قصير. استنى شوية وجرّب تاني.';
+    }
+    if(r.status===0){return 'مفيش اتصال بالسيرفر. اتأكد من النت وجرّب تاني.';}
+    return 'حصلت مشكلة في الاتصال بالسيرفر. جرّب تاني.';
+  }
+
+  function signUp(o){
+    busy=true;
+    var phone=normPhone(o.phone);
+    var email=phone+'@mozakra.app';
+    var prof={name:o.name,phone:phone,grade:o.grade||'g2',track:o.track||'',spec:o.spec||''};
+    return api('/auth/v1/signup',{method:'POST',auth:false,
+      body:{email:email,password:o.password,data:prof}}).then(function(r){
+      if(!r.ok){busy=false;return {ok:false,error:mapError(r),code:errCode(r)};}
+      var d=r.data||{};
+      if(!d.access_token){
+        busy=false;
+        return {ok:false,error:'الحساب اتعمل، بس السيرفر لسه بيطلب تأكيد الإيميل قبل الدخول. لازم تأكيد الإيميل يتقفل في إعدادات المشروع الأول.'};
+      }
+      saveSession(d);
+      profile={user_id:session.user_id,name:prof.name,phone:prof.phone,grade:prof.grade,track:prof.track,spec:prof.spec};
+      write(KS.prof,profile);
+      progress=emptyProgress();
+      return upsertProfile().then(function(ok){
+        if(!ok){write(KS.pend,prof);}
+        return upsertProgress();
+      }).then(function(){
+        busy=false;
+        return {ok:true,profile:profile};
+      });
+    });
+  }
+
+  function signIn(phone,password){
+    busy=true;
+    var email=normPhone(phone)+'@mozakra.app';
+    return api('/auth/v1/token?grant_type=password',{method:'POST',auth:false,
+      body:{email:email,password:password}}).then(function(r){
+      if(!r.ok){busy=false;return {ok:false,error:mapError(r),code:errCode(r)};}
+      saveSession(r.data);
+      return loadProfile().then(function(haveProfile){
+        if(!haveProfile){
+          var pend=read(KS.pend);
+          if(pend&&pend.phone===normPhone(phone)){
+            profile={user_id:session.user_id,name:pend.name,phone:pend.phone,grade:pend.grade||'g2',track:pend.track||'',spec:pend.spec||''};
+            write(KS.prof,profile);
+            return upsertProfile();
+          }
+          return false;
+        }
+        return true;
+      }).then(function(haveProfile){
+        if(!haveProfile||!profile){
+          busy=false;
+          return {ok:false,error:'الحساب موجود بس بياناته ناقصة على السيرفر. جرّب تعمل حساب جديد أو كلّم الدعم.'};
+        }
+        return loadProgress().then(function(){
+          busy=false;
+          return {ok:true,profile:profile};
+        });
+      });
+    });
+  }
+
+  function signOut(){
+    var t=session&&session.access_token;
+    clearLocal();
+    if(!t){return Promise.resolve(true);}
+    return api('/auth/v1/logout',{method:'POST',token:t,prefer:null}).then(function(){return true;});
+  }
+
+  function restore(){
+    session=read(KS.ses);
+    profile=read(KS.prof);
+    progress=norm(read(KS.prog));
+    if(!session){return Promise.resolve({ok:false,reason:'nosession'});}
+    var expired=session.expires_at&&Date.now()>session.expires_at-60000;
+    return (expired?refresh():Promise.resolve(true)).then(function(alive){
+      if(!alive&&netDown){return {ok:!!profile,reason:'offline'};}
+      if(!alive){return {ok:false,reason:'expired'};}
+      return loadProfile().catch(function(){return false;}).then(function(){
+        return loadProgress().catch(function(){return false;});
+      }).then(function(){
+        return {ok:!!profile,reason:netDown?'offline':'ok'};
+      });
+    });
+  }
+
+  /* ---------- what the screens read (sync, from cache) ---------- */
+  var S0=function(){return profile;};
+  var KEYS0=function(){return profile?['ar','en','hi',profile.spec]:['ar','en','hi','cs'];};
+  function bind(a,k){S0=a;KEYS0=k;}
+
+  function subjectStats(k){
+    var ch=SUBJECTS[k].chapters,total=0,done=0,p=progress||emptyProgress();
+    for(var ci=0;ci<ch.length;ci++){
+      total+=ch[ci].l;
+      for(var li=0;li<ch[ci].l;li++){if(p.lessons[k]&&p.lessons[k][ci+'-'+li]){done++;}}
+    }
+    return {total:total,done:done,pct:total?Math.round(done/total*100):0};
+  }
+  function chapterStats(k,ci){
+    var ch=SUBJECTS[k].chapters[ci],done=0,p=progress||emptyProgress();
+    for(var li=0;li<ch.l;li++){if(p.lessons[k]&&p.lessons[k][ci+'-'+li]){done++;}}
+    return {total:ch.l,done:done,pct:ch.l?Math.round(done/ch.l*100):0};
+  }
+  function totals(){
+    var ks=KEYS0(),total=0,done=0;
+    for(var i=0;i<ks.length;i++){var s=subjectStats(ks[i]);total+=s.total;done+=s.done;}
+    return {total:total,done:done,pct:total?Math.round(done/total*100):0};
+  }
+  function points(k){var p=progress||emptyProgress();return p.points[k]||0;}
+  function pointsTotal(){var ks=KEYS0(),n=0;for(var i=0;i<ks.length;i++){n+=points(ks[i]);}return n;}
+  function opened(k){var p=progress||emptyProgress();return !!p.opened[k];}
+  function isDone(k,ci,li){var p=progress||emptyProgress();return !!(p.lessons[k]&&p.lessons[k][ci+'-'+li]);}
+  function answers(){var p=progress||emptyProgress();return p.answers||[];}
+  function nextLesson(k){
+    var ch=SUBJECTS[k].chapters;
+    for(var ci=0;ci<ch.length;ci++){for(var li=0;li<ch[ci].l;li++){if(!isDone(k,ci,li)){return {ci:ci,li:li};}}}
+    return null;
+  }
+  function markOpened(k){
+    if(!progress||progress.opened[k]){return;}
+    progress.opened[k]=true;scheduleSync();
+  }
+  function markDone(k,ci,li,pts){
+    if(!progress){return false;}
+    progress.lessons[k]=progress.lessons[k]||{};
+    var key=ci+'-'+li;
+    if(progress.lessons[k][key]){return false;}
+    progress.lessons[k][key]=true;
+    progress.points[k]=(progress.points[k]||0)+(pts||20);
+    scheduleSync();
+    return true;
+  }
+
+  /* ---------- essays: self-marked, never added to points or ranking ---------- */
+  function essayRecord(qid){
+    var p=progress||emptyProgress();
+    return (p.essays&&p.essays[qid])||null;
+  }
+  function submitEssay(qid,text,result){
+    if(!progress){return null;}
+    progress.essays=progress.essays||{};
+    if(progress.essays[qid]){return progress.essays[qid];}
+    result=result||{};
+    var rec={text:String(text||''),score:+result.score||0,max:+result.max||0,
+             auto:{crit:result.crit||[],terms:result.terms||[]},
+             at:Date.now(),verified:false,locked:true};
+    progress.essays[qid]=rec;
+    scheduleSync();
+    return rec;
+  }
+  /* نقاط المقالي: بندخل الترتيب بنص الوزن */
+  function essayPoints(k){
+    var p=progress||emptyProgress(),es=p.essays||{};
+    var list=(typeof ESSAYS!=='undefined'&&ESSAYS[k])||[],sum=0;
+    for(var i=0;i<list.length;i++){var rec=es[list[i].id];if(rec){sum+=+rec.score||0;}}
+    return sum;
+  }
+  function rankPoints(k){return points(k)+essayPoints(k)/2;}
+  function rankTotal(){var ks=KEYS0(),n=0;for(var i=0;i<ks.length;i++){n+=rankPoints(ks[i]);}return n;}
+  function essayStats(ksArr){
+    var p=progress||emptyProgress(),es=p.essays||{};
+    var out={attempted:0,sum:0,max:0,avg:0,rows:[]};
+    ksArr=ksArr||[];
+    for(var i=0;i<ksArr.length;i++){
+      var k=ksArr[i],list=(typeof ESSAYS!=='undefined'&&ESSAYS[k])||[];
+      for(var j=0;j<list.length;j++){
+        var q=list[j],rec=es[q.id];
+        if(!rec){continue;}
+        out.attempted++;out.sum+=rec.score||0;out.max+=rec.max||q.total||0;
+        var ck=k+'|'+(q.ch==null?'-':q.ch),row=null;
+        for(var r=0;r<out.rows.length;r++){if(out.rows[r].key===ck){row=out.rows[r];break;}}
+        if(!row){row={key:ck,k:k,ch:q.ch,n:0,sum:0,max:0};out.rows.push(row);}
+        row.n++;row.sum+=rec.score||0;row.max+=rec.max||q.total||0;
+      }
+    }
+    out.avg=out.max?Math.round(out.sum/out.max*100):0;
+    return out;
+  }
+
+  /* ---------- اختيار من متعدد: كل خطأ بيتحفظ لوحده ---------- */
+  /* سجل السؤال: w عدد مرات الغلط، at أول مرة، last آخر مرة، r متحلّ، ra وقت الحل، p النقط اللي أخدها */
+  function mcqRec(qid){
+    var p=progress||emptyProgress();
+    return (p.mcq&&p.mcq[qid])||null;
+  }
+  function mcqAnswer(k,qid,pick,correct){
+    if(!progress){return {ok:false,pts:0};}
+    progress.mcq=progress.mcq||{};
+    var rec=progress.mcq[qid];
+    if(!rec){rec={w:0,at:0,last:0,r:0,ra:0,p:0,h:[]};progress.mcq[qid]=rec;}
+    rec.h=rec.h||[];
+    var now=Date.now(),ok=(+pick===(+correct));
+    rec.h.push({t:now,ok:ok?1:0});
+    if(rec.h.length>40){rec.h=rec.h.slice(rec.h.length-40);}
+    var pts=0;
+    if(ok){
+      if(rec.w>0&&!rec.r&&(rec.p||0)<2){pts=1;rec.r=1;rec.ra=now;}
+      else if(rec.w===0&&!(rec.p||0)&&!rec.at){pts=2;rec.r=1;rec.ra=now;}
+    }else{
+      rec.w=(rec.w||0)+1;
+      rec.last=now;
+      rec.r=0;rec.ra=0;
+    }
+    if(!rec.at){rec.at=now;}
+    if(pts){rec.p=(rec.p||0)+pts;progress.points[k]=(progress.points[k]||0)+pts;}
+    scheduleSync();
+    return {ok:ok,pts:pts};
+  }
+  /* كل سؤال غلط فيه الطالب، مرتّب: اللي لسه متحلّ الأول، وبعده الأكتر غلط */
+  function mcqWrong(ksArr){
+    var p=progress||emptyProgress(),m=p.mcq||{},out=[];
+    ksArr=ksArr||KEYS0();
+    for(var i=0;i<ksArr.length;i++){
+      var k=ksArr[i],list=(typeof mcqSafe==='function')?mcqSafe(k):((typeof MCQ!=='undefined'&&MCQ[k])||[]);
+      for(var j=0;j<list.length;j++){
+        var q=list[j],rec=q&&m[q.id];
+        if(rec&&rec.w>0){out.push({k:k,q:q,rec:rec});}
+      }
+    }
+    out.sort(function(a,b){
+      var ra=a.rec.r?1:0,rb=b.rec.r?1:0;
+      if(ra!==rb){return ra-rb;}
+      if(b.rec.w!==a.rec.w){return b.rec.w-a.rec.w;}
+      return (b.rec.last||0)-(a.rec.last||0);
+    });
+    return out;
+  }
+  function mcqStats(ksArr){
+    var rows=mcqWrong(ksArr),out={questions:rows.length,misses:0,open:0,done:0,bySubj:[]},map={};
+    for(var i=0;i<rows.length;i++){
+      var r=rows[i];
+      out.misses+=r.rec.w||0;
+      if(r.rec.r){out.done++;}else{out.open++;}
+      var s=map[r.k];
+      if(!s){s={k:r.k,n:0,misses:0,open:0,done:0};map[r.k]=s;out.bySubj.push(s);}
+      s.n++;s.misses+=r.rec.w||0;if(r.rec.r){s.done++;}else{s.open++;}
+    }
+    return out;
+  }
+  function mcqPoints(k){
+    var p=progress||emptyProgress(),m=p.mcq||{};
+    var list=(typeof mcqSafe==='function')?mcqSafe(k):((typeof MCQ!=='undefined'&&MCQ[k])||[]),sum=0;
+    for(var i=0;i<list.length;i++){var rec=m[list[i].id];if(rec){sum+=rec.p||0;}}
+    return sum;
+  }
+
+  return {
+    bind:bind,restore:restore,signUp:signUp,signIn:signIn,signOut:signOut,
+    profile:function(){return profile;},session:function(){return session;},
+    isBusy:function(){return busy;},isOffline:function(){return netDown;},
+    subjectStats:subjectStats,chapterStats:chapterStats,totals:totals,
+    points:points,pointsTotal:pointsTotal,opened:opened,isDone:isDone,answers:answers,
+    nextLesson:nextLesson,markOpened:markOpened,markDone:markDone,normPhone:normPhone,
+    essayRecord:essayRecord,submitEssay:submitEssay,essayStats:essayStats,
+    essayPoints:essayPoints,rankPoints:rankPoints,rankTotal:rankTotal,
+    mcqRec:mcqRec,mcqAnswer:mcqAnswer,mcqWrong:mcqWrong,mcqStats:mcqStats,mcqPoints:mcqPoints,
+    syncProgress:upsertProgress,cfg:CFG
+  };
+})();
+
+/* ============================================================
+   محرّك التقدير الآلي للأسئلة المقالية
+   كله على الجهاز: صفر طلبات نت، صفر مكتبات.
+   بيستخرج أفكار الإجابة النموذجية من نصها، بيوزّن كل فكرة
+   (الطول + التكرار)، وبعدين يقيس نسبة الأفكار اللي موجودة
+   في إجابة الطالب وبيوزّعها على درجات معايير التصحيح.
+   ============================================================ */
+var AR_DIAC=/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g;
+var AR_STOP='من في علي عن الي ان انه انها انهم هذا هذه ذلك تلك التي الذي الذين ما لا لم لن قد كان كانت يكون تكون هو هي هم هن نحن انت انا انتم مع كل بعض ثم او اي ايضا به بها بهم له لها لهم فيه فيها هناك هنا بين عند بعد قبل حتي كما لكن بل غير حيث كذلك فقد وقد وهو وهي وفي ومن وعلي والي ولا وما انه وكان كانت عليه عليها اليه اليها منه منها عنه عنها هؤلاء هذه اول ثاني ثالث جدا اكثر اقل مثلا بحيث بسبب خلال ضمن دون سوي حين اذ اذا لو كي لكي انما اما وان فان';
+
+function arNorm(s){
+  s=String(s==null?'':s);
+  s=s.replace(AR_DIAC,'');
+  s=s.replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي');
+  s=s.replace(/[^0-9A-Za-z\u0621-\u064A]+/g,' ');
+  return s.toLowerCase().replace(/\s+/g,' ').replace(/^ | $/g,'');
+}
+var AR_STOPSET={};
+(function(){
+  var a=arNorm(AR_STOP).split(' ');
+  for(var i=0;i<a.length;i++){if(a[i]){AR_STOPSET[a[i]]=1;}}
+})();
+/* تجريد بسيط: شيل «ال» و«وال» و«بال»… وشيل لواحق زي «ها» و«ات» و«ين».
+   الاتنين (النموذج وإجابة الطالب) بيمروا من نفس الدالة، فالوزن عادل. */
+function arStem(w){
+  w=arNorm(w);
+  var pre=['وال','بال','كال','فال','ال','لل'];
+  for(var i=0;i<pre.length;i++){
+    if(w.indexOf(pre[i])===0&&w.length-pre[i].length>=3){w=w.slice(pre[i].length);break;}
+  }
+  var suf=['ها','هم','هن','كم','نا','ات','ون','ين','ان','ه','ي'];
+  for(var j=0;j<suf.length;j++){
+    if(w.length-suf[j].length>=3&&w.slice(-suf[j].length)===suf[j]){w=w.slice(0,-suf[j].length);break;}
+  }
+  return w;
+}
+function arTokens(text){
+  var t=arNorm(text).split(' '),out=[];
+  for(var i=0;i<t.length;i++){
+    var w=t[i];
+    if(!w||w.length<3||AR_STOPSET[w]){continue;}
+    var st=arStem(w);
+    if(st.length<3){continue;}
+    out.push({w:w,stem:st});
+  }
+  return out;
+}
+/* الأفكار المستخرجة من نص، مرتّبة: الأطول والأكثر تكرار أعلى وزن */
+function deriveTerms(text,cap){
+  var toks=arTokens(text),map={},order=[];
+  for(var i=0;i<toks.length;i++){
+    var k=toks[i].stem;
+    if(!map[k]){map[k]={stem:k,word:toks[i].w,n:0,len:0};order.push(k);}
+    map[k].n++;
+    var cand=toks[i].w.replace(/^[وف]/,'');
+    if(cand.length>=3&&(map[k].len===0||cand.length<map[k].len)){map[k].len=cand.length;map[k].word=cand;}
+    if(!map[k].word){map[k].word=cand;}
+  }
+  var list=[];
+  for(var j=0;j<order.length;j++){
+    var t=map[order[j]];
+    var w=1+0.15*Math.max(0,t.len-3)+0.5*Math.min(t.n-1,3);
+    list.push({stem:t.stem,word:t.word,n:t.n,w:Math.round(w*100)/100});
+  }
+  list.sort(function(a,b){return (b.w-a.w)||(b.word.length-a.word.length);});
+  return list.slice(0,cap||16);
+}
+function stemSet(text){
+  var toks=arTokens(text),s={};
+  for(var i=0;i<toks.length;i++){s[toks[i].stem]=1;}
+  return s;
+}
+function nearHit(stem,set){
+  if(set[stem]){return true;}
+  for(var k in set){
+    if(!set.hasOwnProperty(k)){continue;}
+    var a=k.length<=stem.length?k:stem,b=k.length<=stem.length?stem:k;
+    if(a.length>=4&&Math.abs(a.length-b.length)<=2&&b.indexOf(a)===0){return true;}
+  }
+  return false;
+}
+function shareOf(terms,set){
+  var all=0,hit=0,hits=[],seen={};
+  for(var i=0;i<terms.length;i++){
+    all+=terms[i].w;
+    if(nearHit(terms[i].stem,set)){
+      hit+=terms[i].w;
+      if(!seen[terms[i].stem]){seen[terms[i].stem]=1;hits.push(terms[i].word);}
+    }
+  }
+  return {share:all?hit/all:0,hits:hits};
+}
+/* تقدير سؤال واحد. بيرجع الدرجة + تفصيل كل معيار + الأفكار اللي اتلقيت */
+function markEssay(q,text){
+  var set=stemSet(text),total=+q.total||0,crit=q.crit||[];
+  var qTerms=deriveTerms(q.model,16),qTop=qTerms.slice(0,6);
+  var rows=[],got=0;
+  for(var i=0;i<crit.length;i++){
+    var c=crit[i],pts=+c.p||0,own=[],mode='q',share=0,hits=[];
+    if(c.terms&&c.terms.length){
+      own=[];
+      for(var xi=0;xi<c.terms.length;xi++){
+        var parts=arNorm(c.terms[xi]).split(' ');
+        for(var pi=0;pi<parts.length;pi++){
+          if(parts[pi].length>=3&&!AR_STOPSET[parts[pi]]){own.push({stem:arStem(parts[pi]),word:parts[pi],w:1.4});}
+        }
+      }
+      if(!own.length){own=qTop.slice(0,6);mode='q';}
+      mode='explicit';
+      var r0=shareOf(own,set);share=Math.pow(r0.share,1.15);hits=r0.hits;
+    }else{
+      own=deriveTerms(c.t,6);
+      if(own.length>=2){
+        mode='crit';
+        var r1=shareOf(own,set),r2=shareOf(qTop,set);
+        share=0.6*r1.share+0.4*r2.share;
+        share=Math.pow(share,1.15);
+        hits=r1.hits.concat(r2.hits.filter(function(x){return r1.hits.indexOf(x)<0;}));
+      }else{
+        var r3=shareOf(qTop,set);share=Math.pow(r3.share,1.15);hits=r3.hits;
+      }
+    }
+    var earned=Math.round(pts*share);
+    if(earned>pts){earned=pts;}
+    got+=earned;
+    var termsUsed=(mode==='explicit'||mode==='crit')?own:qTop;
+    rows.push({i:i,got:earned,max:pts,share:Math.round(share*100)/100,mode:mode,
+               hits:hits.slice(0,4),
+               terms:termsUsed.map(function(t){return t.word;})});
+  }
+  if(got>total){got=total;}
+  return {score:got,max:total,crit:rows,terms:qTerms.map(function(t){return t.word;})};
+}
+
+/* ============================================================
+   بنك الأسئلة المقالية + شاشة السؤال
+   الطالب بيكتب إجابته الأول، وبعد التسليم بس تظهر الإجابة
+   النموذجية ومعايير التصحيح، والمنصة بتقدّر الإجابة آليًا
+   من غير أي اتصال بالنت (markEssay في mark.js).
+   ============================================================ */
+var ESSAY_FILTER='all';   /* all أو مفتاح نوع السؤال */
+
+function essaysOf(k){return (typeof ESSAYS!=='undefined'&&ESSAYS[k])||[];}
+function essayById(id){
+  var ks=keys();
+  for(var i=0;i<ks.length;i++){
+    var list=essaysOf(ks[i]);
+    for(var j=0;j<list.length;j++){if(list[j]&&String(list[j].id)===id){return {k:ks[i],q:list[j]};}}
+  }
+  return null;
+}
+function qtype(key){
+  for(var i=0;i<QTYPES.length;i++){if(QTYPES[i].key===key){return QTYPES[i];}}
+  return null;
+}
+function typeChip(q){
+  var t=qtype(q&&q.type);
+  if(!t){return '<span class="chip tchip none">بدون نوع</span>';}
+  return '<span class="chip tchip t-'+t.key+'">'+t.name+'</span>';
+}
+function allEssays(){
+  var ks=keys(),out=[];
+  for(var i=0;i<ks.length;i++){
+    var list=essaysOf(ks[i]);
+    for(var j=0;j<list.length;j++){out.push({k:ks[i],q:list[j]});}
+  }
+  return out;
+}
+
+/* فحص محتوى الأسئلة: بيرجع قايمة مشاكل بالعربي. فاضي = كله تمام */
+function essayIssues(){
+  var bad=[],seen={},ks=keys();
+  for(var i=0;i<ks.length;i++){
+    var list=essaysOf(ks[i]);
+    for(var j=0;j<list.length;j++){
+      var q=list[j]||{},id=q.id?String(q.id):'(سؤال من غير كود)';
+      if(seen[id]){bad.push('الكود مكرر في أكتر من سؤال — '+id);}
+      seen[id]=1;
+      if(!q.q){bad.push('ناقص نص السؤال — '+id);}
+      if(!q.model){bad.push('ناقص الإجابة النموذجية — '+id);}
+      if(!q.ref){bad.push('ناقص مرجع الصفحة — '+id);}
+      if(!q.type){bad.push('ناقص نوع السؤال (تذكّر / فهم / استنتاج / ربط) — '+id);}
+      else if(!qtype(q.type)){bad.push('نوع السؤال مش معروف: '+q.type+' — '+id);}
+      if(q.type==='rabt'&&(!q.links||!q.links.length)){bad.push('سؤال ربط من غير أسماء الدروس اللي بيربطها — '+id);}
+      var c=q.crit||[],sum=0;
+      for(var x=0;x<c.length;x++){sum+=(+c[x].p||0);}
+      if(c.length<3||c.length>5){bad.push('عدد المعايير '+n(c.length)+' ولازم من ٣ لـ ٥ — '+id);}
+      if(sum!==(+q.total||0)){bad.push('مجموع درجات المعايير '+n(sum)+' ودرجة السؤال '+n(q.total||0)+' — '+id);}
+    }
+  }
+  return bad;
+}
+function essayWarnBar(){
+  var bad=essayIssues();
+  if(!bad.length){return '';}
+  return '<div class="ewarn"><b>مشكلة في محتوى الأسئلة — لازم تتصلّح قبل ما الطلبة تشوفها:</b><br>'
+   +bad.map(function(x){return '• '+x;}).join('<br>')+'</div>';
+}
+
+/* ---------------- بنك الأسئلة ---------------- */
+function bank(){
+  if(BANK_MODE==='mcq'){return mcqBank();}
+  return essayBank();
+}
+function essayBank(){
+  var ks=keys(),st=Store.essayStats(ks),all=allEssays(),shown=0;
+  for(var i=0;i<all.length;i++){if(ESSAY_FILTER==='all'||all[i].q.type===ESSAY_FILTER){shown++;}}
+  var body;
+  if(!all.length){
+    body='<div class="board" style="padding:30px 18px;text-align:center">'
+     +'<div style="width:54px;height:54px;border-radius:17px;background:#f4efe2;display:grid;place-items:center;margin:0 auto 12px;color:#7a6b4d">'+ico(IC.book,22)+'</div>'
+     +'<h3 style="font-size:17px;font-weight:800">مفيش أسئلة مقالية لسه</h3>'
+     +'<p class="note2" style="max-width:370px;margin:8px auto 0">الأسئلة بتنزل هنا أول ما المؤلف يرفعها مع الإجابة النموذجية ومعايير التصحيح. مش بنعرض أسئلة مش من المنهج.</p>'
+     +'</div>';
+  }else if(!shown){
+    body='<div class="board" style="padding:26px 18px;text-align:center">'
+     +'<h3 style="font-size:16px;font-weight:800">مفيش أسئلة من النوع ده لسه</h3>'
+     +'<p class="note2">جرّب نوع تاني، أو <a href="#bank" data-go="bank" data-etype="all" style="color:var(--pri);font-weight:700">شوف كل الأنواع ›</a></p></div>';
+  }else{
+    body=ks.map(function(k){
+      var s=SUBJECTS[k],list=essaysOf(k).filter(function(q){return ESSAY_FILTER==='all'||q.type===ESSAY_FILTER;});
+      if(!list.length){return '';}
+      var rows=list.map(function(q){
+        var rec=Store.essayRecord(q.id);
+        var badge=rec?('سلّمت · '+n(rec.score||0)+' من '+n(rec.max||q.total||0)):'لسه';
+        var qq=String(q.q||'');
+        var link=(q.type==='rabt'&&q.links&&q.links.length)?'<div class="em">بيربط: '+q.links.join(' · ')+'</div>':'';
+        return '<a class="erow" href="#e-'+q.id+'" data-go="e-'+q.id+'"><div><div class="eq2">'+(qq.length>72?qq.slice(0,72)+'…':qq)+'</div>'
+         +'<div class="em">'+s.short+(q.ref?' · '+q.ref:'')+(q.diff?' · '+q.diff:'')+'</div>'+link+'</div>'
+         +'<div class="eright">'+typeChip(q)+'<span class="est'+(rec?' done':'')+'">'+badge+'</span></div></a>';
+      }).join('');
+      return '<div class="board" style="margin-top:12px"><div class="sect" style="margin:2px 0 4px"><h3>'+s.short+'</h3>'
+       +'<span class="chip" style="background:#eaf3f2;color:#0f6b6e">'+n(list.length)+' سؤال</span></div>'+rows+'</div>';
+    }).join('');
+  }
+  return '<div class="wrap">'+sidebar('bank')+'<main>'
+   +topbar('بنك الأسئلة','أسئلة مقالية · المنصة بتقدّر إجابتك آليًا بعد التسليم',null)
+   +'<div class="scope">'+dot('#0f6b6e')+'<span>المقالي <b>بيدخل الترتيب بنص الوزن</b> · النقط الكاملة من الاختيار من متعدد</span></div>'
+   +bankSeg()
+   +essayWarnBar()
+   +typeFilterRow(all)
+   +body
+   +essayProgressCard(st)
+   +'</main></div>'+mobnav();
+}
+
+function typeFilterRow(all){
+  var counts={all:all.length};
+  for(var i=0;i<all.length;i++){var k=all[i].q.type;counts[k]=(counts[k]||0)+1;}
+  var chips='<a class="'+(ESSAY_FILTER==='all'?'on':'')+'" href="#bank" data-go="bank" data-etype="all">كل الأنواع<span class="cnt">'+n(counts.all||0)+'</span></a>';
+  for(var j=0;j<QTYPES.length;j++){
+    var t=QTYPES[j];
+    chips+='<a class="'+(ESSAY_FILTER===t.key?'on':'')+'" href="#bank" data-go="bank" data-etype="'+t.key+'">'+(t.key==='rabt'?'ربط':t.name)+'<span class="cnt">'+n(counts[t.key]||0)+'</span></a>';
+  }
+  return '<div class="seg tseg" style="margin-bottom:12px">'+chips+'</div>';
+}
+
+function essayProgressCard(st){
+  if(!st.attempted){
+    return '<div class="sect"><h3>تقدمي في المقالي</h3><span class="mut" style="font-size:11px;font-weight:600">بنص الوزن في الترتيب</span></div>'
+     +'<div class="board"><div class="brow" style="border:0;color:var(--mut);font-size:12.5px">لسه مسلّمتش أي سؤال مقالي. أول ما تسلّم سؤال، تقديرك وهيظهر هنا.</div></div>';
+  }
+  var rows=st.rows.map(function(r){
+    var s=SUBJECTS[r.k],ch=(r.ch!=null&&s.chapters[r.ch])?s.chapters[r.ch].n:'أسئلة عامة';
+    var pct=r.max?Math.round(r.sum/r.max*100):0;
+    return '<div class="sp">'+dot(s.color)+'<span style="font-size:12px;font-weight:700">'+ch+'</span>'
+     +'<span class="bar"><i style="width:'+pct+'%;background:'+s.color+'"></i></span><b>'+n(pct)+'٪</b></div>';
+  }).join('');
+  return '<div class="sect"><h3>تقدمي في المقالي</h3><span class="mut" style="font-size:11px;font-weight:600">بنص الوزن في الترتيب</span></div>'
+   +'<div class="two" style="margin-top:0">'
+   +'<div class="board"><div class="stats" style="margin:0 0 12px;grid-template-columns:1fr 1fr">'
+   +'<div class="stat"><div class="sq t">'+ico(IC.bank)+'</div><div><b>'+n(st.attempted)+'</b><span>سؤال سلّمته</span></div></div>'
+   +'<div class="stat"><div class="sq g">'+ico(IC.chart)+'</div><div><b>'+n(st.avg)+'٪</b><span>متوسط تقديرك</span></div></div>'
+   +'</div>'
+   +'<div class="split">'+rows+'<div class="tot2"><span>المجموع</span><span>'+n(st.sum)+' من '+n(st.max)+'</span></div></div></div>'
+   +'<div class="board"><div class="sect" style="margin:2px 0 8px"><h3>الدرجة دي بتتحسب إزاي</h3></div>'
+   +'<div class="howto" style="margin-top:0;border:0;padding-top:0">'
+   +'<div class="hr"><span>سؤال مقالي سلّمته</span><b>'+n(st.attempted)+'</b></div>'
+   +'<div class="hr"><span>متوسط تقديرك</span><b>'+n(st.avg)+'٪</b></div>'
+   +'<div class="hr"><span>وزنه في الترتيب</span><b>نص الدرجة</b></div>'
+   +'</div>'
+   +'<p class="note2">الدرجة بتتقدّر آليًا من الأفكار اللي في إجابتك مقارنة بالإجابة النموذجية. وبتدخل الترتيب بنص وزن سؤال الاختيار من متعدد، عشان الاختيار بيتصحح لوحده من غير كلام.</p></div>'
+   +'</div>';
+}
+
+/* ---------------- شاشة السؤال ---------------- */
+function essayView(id){
+  var found=essayById(id);
+  if(!found){
+    return '<div class="wrap">'+sidebar('bank')+'<main>'
+     +topbar('بنك الأسئلة','السؤال ده مش موجود',null)
+     +'<div class="board" style="padding:26px 18px;text-align:center"><h3 style="font-size:17px;font-weight:800">السؤال مش موجود</h3>'
+     +'<p class="note2">يمكن اتشال من البنك. <a href="#bank" data-go="bank" style="color:var(--pri);font-weight:700">ارجع لبنك الأسئلة ›</a></p></div>'
+     +'</main></div>'+mobnav();
+  }
+  var k=found.k,q=found.q,s=SUBJECTS[k],rec=Store.essayRecord(q.id);
+  var total=+q.total||0;
+  var head='<div class="wrap">'+sidebar('bank')+'<main>'
+   +topbar('سؤال مقالي',s.short+' · '+s.name,null)
+   +'<div class="scope">'+dot(s.color)+'<span><a href="#bank" data-go="bank">بنك الأسئلة</a> › <b>'+s.short+'</b> · المقالي بيدخل الترتيب بنص الوزن</span></div>'
+   +essayWarnBar()
+   +'<div class="board eq">'
+   +'<div class="ehead">'+typeChip(q)
+   +(q.ref?'<span class="chip" style="background:#f4efe2;color:#7a6b4d">'+q.ref+'</span>':'')
+   +(q.diff?'<span class="chip" style="background:#f4efe2;color:#7a6b4d">'+q.diff+'</span>':'')
+   +'<span class="chip" style="background:#fdf0e1;color:#8a5a12">'+n(total)+' درجات</span></div>'
+   +((q.type==='rabt'&&q.links&&q.links.length)?'<div class="elinks">'+ico(IC.book,14)+'<span>بيربط بين الدروس دي: <b>'+q.links.join(' · ')+'</b></span></div>':'')
+   +'<p class="eqtext">'+q.q+'</p>';
+
+  if(!rec){
+    return head
+     +'<div><div class="lbl">اكتب إجابتك</div>'
+     +'<textarea id="e-text" class="etext" maxlength="4000" placeholder="اكتب اللي انت عارفه عن السؤال…"></textarea></div>'
+     +'<div class="efoot"><button class="btn acc" id="e-submit" disabled>سلّمت</button>'
+     +'<span id="e-count" class="ecount">محتاج ٢٠ حرف على الأقل</span></div>'
+     +'<p class="note2">الإجابة النموذجية ومعايير التصحيح مش موجودة في الصفحة قبل التسليم. لما تسلّم، إجابتك تتقفل ومش هتتعدّل تاني.</p>'
+     +'</div></main></div>'+mobnav();
+  }
+
+  var legacy=!rec.auto;
+  var auto=rec.auto||{crit:[],terms:[]},crit=q.crit||[],rows=auto.crit||[];
+  var score=rec.score||0,pct=total?Math.round(score/total*100):0;
+  var critHtml=crit.map(function(c,i){
+    var r=rows[i]||{got:0,max:+c.p||0,hits:[],share:0};
+    var cls=r.got>=r.max?'full':(r.got>0?'part':'none');
+    var mark=cls==='full'?'✓':(cls==='part'?'~':'✕');
+    var hits=(r.hits&&r.hits.length)?('<div class="chits">لقينا في إجابتك: '+r.hits.slice(0,3).join(' · ')+'</div>'):'<div class="chits miss">مفيش أفكار من المعيار ده في إجابتك</div>';
+    return '<div class="critrow '+cls+'"><span class="bx">'+mark+'</span><span class="ct">'+c.t+hits+'</span>'
+     +'<span class="cp">'+n(r.got)+' من '+n(r.max)+'</span></div>';
+  }).join('');
+
+  return head
+   +'<div class="efoot" style="margin-top:10px"><span class="chip" style="background:#eef7f6;color:#0b5d3b">سلّمت · إجابتك مقفولة</span>'
+   +'<span class="chip" style="background:#f4efe2;color:#7a6b4d">مش متراجع من مدرس</span></div>'
+   +'</div>'
+   +'<div class="scorecard">'
+   +'<div class="sc-top"><span class="chip" style="background:rgba(255,255,255,.16);color:#eafcfb">تقديري</span><b>'+n(score)+' من '+n(total)+'</b><span class="sc-pct">'+n(pct)+'٪</span></div>'
+   +'<div class="sc-bar"><i style="width:'+pct+'%"></i></div>'
+   +'<p>التقدير ده بيقيس <b>الأفكار اللي في إجابتك</b> مقارنة بالإجابة النموذجية، مش أسلوب الكتابة ولا الإملاء.</p>'
+   +'</div>'
+   +'<div class="ecmp">'
+   +'<div class="board"><div class="lbl">إجابتك</div><div class="etext ro">'+esc(rec.text)+'</div></div>'
+   +'<div class="board"><div class="lbl">الإجابة النموذجية</div><div class="mtext">'+esc(q.model||'')+'</div></div>'
+   +'</div>'
+   +'<div class="board" style="margin-top:12px">'
+   +'<div class="sect" style="margin:2px 0 8px"><h3>قارن وقول لنفسك إيه اللي فاتك</h3>'
+   +'<span class="chip" style="background:#eaf3f2;color:#0f6b6e">تقدير آلي</span></div>'
+   +(legacy
+     ?'<p class="note2" style="background:#f8f3e8;border-radius:12px;padding:10px 12px">السؤال ده اتسلّم قبل ما التقدير الآلي يتفعّل، فدرجته محفوظة زي ما هي من غير تفصيل للمعايير.</p>'
+     :'<div class="crit">'+critHtml+'</div><p class="note2">كل معيار بيوضّح الأفكار اللي المنصة لقيتها في إجابتك. راجع الإجابة النموذجية وشوف الأفكار الناقصة، والدرجة ثابتة مش بتتغيّر.</p>')
+   +'</div>'
+   +'</main></div>'+mobnav();
+}
+
+/* ============================================================
+   بنك الاختيار من متعدد + محرك الأخطاء
+   سؤال واحد في المرة، تصحيح فوري مع سطر التوضيح، وفي الآخر
+   درجة وقايمة مراجعة. كل إجابة غلط بتتحفظ للطالب لوحدها
+   (سؤال + عدد مرات الغلط + التاريخ) وبتتزامن مع السيرفر لما النت يرجع.
+   ============================================================ */
+var BANK_MODE='mcq';      /* mcq أو essay */
+var MCQ_FILTER='all';     /* all أو مفتاح نوع السؤال */
+var ERR_FILTER='open';    /* all أو open أو done */
+var QUIZ=null;
+
+function mcqOf(k){return (typeof MCQ!=='undefined'&&MCQ[k])||[];}
+function allMcq(){
+  var ks=keys(),out=[];
+  for(var i=0;i<ks.length;i++){
+    var list=mcqSafe(ks[i]);
+    for(var j=0;j<list.length;j++){if(list[j]){out.push({k:ks[i],q:list[j]});}}
+  }
+  return out;
+}
+function mcqById(id){
+  var ks=keys(),want=String(id);
+  for(var i=0;i<ks.length;i++){
+    var list=mcqOf(ks[i]);
+    for(var j=0;j<list.length;j++){if(list[j]&&String(list[j].id)===want){return {k:ks[i],q:list[j]};}}
+  }
+  return null;
+}
+function trunc(t,len){
+  var s=String(t==null?'':t);
+  return esc(s.length>len?s.slice(0,len)+'…':s);
+}
+function fmtDate(ts){
+  if(!ts){return '—';}
+  var d=new Date(ts);
+  return n(d.getDate())+' '+AR_MONTHS[d.getMonth()];
+}
+function timesW(c){
+  if(c===1){return 'مرة واحدة';}
+  if(c===2){return 'مرتين';}
+  return n(c)+' مرات';
+}
+
+/* فحص سؤال واحد: بيرجع قايمة مشاكل بالعربي. فاضي = السؤال سليم */
+function qProblems(q,k){
+  var bad=[],id=(q&&q.id)?String(q.id):'(سؤال من غير كود)',chs=SUBJECTS[k].chapters;
+  if(!q){return ['سؤال فاضي — '+SUBJECTS[k].short];}
+  if(!q.q){bad.push('ناقص نص السؤال — '+id);}
+  var o=q.options;
+  if(!(o instanceof Array)||o.length!==4){
+    bad.push('عدد الاختيارات '+(o instanceof Array?n(o.length):'صفر')+' ولازم ٤ بالظبط — '+id);
+  }else{
+    for(var x=0;x<4;x++){if(!String(o[x]==null?'':o[x]).trim()){bad.push('الاختيار رقم '+n(x+1)+' فاضي — '+id);}}
+  }
+  if(q.correct==null||q.correct===''){bad.push('ناقص رقم الإجابة الصح — '+id);}
+  else if(typeof q.correct!=='number'||q.correct!==Math.floor(q.correct)||q.correct<0||q.correct>3){
+    bad.push('رقم الإجابة الصح لازم يكون رقم من ٠ لـ ٣ — '+id);
+  }
+  if(!q.ref){bad.push('ناقص مرجع الصفحة — '+id);}
+  if(!q.why){bad.push('ناقص سطر التوضيح اللي بيظهر بعد الإجابة — '+id);}
+  if(!q.type){bad.push('ناقص نوع السؤال (تذكّر / فهم / استنتاج / ربط) — '+id);}
+  else if(!qtype(q.type)){bad.push('نوع السؤال مش معروف: '+q.type+' — '+id);}
+  if(!q.diff){bad.push('ناقص مستوى الصعوبة — '+id);}
+  else if(DIFFS.indexOf(q.diff)<0){bad.push('مستوى الصعوبة مش معروف: '+q.diff+' (سهل / متوسط / صعب) — '+id);}
+  if(q.type==='rabt'&&(!q.links||!q.links.length)){bad.push('سؤال ربط من غير أسماء الدروس اللي بيربطها — '+id);}
+  if(q.ch==null||typeof q.ch!=='number'||q.ch<0||q.ch>=chs.length){bad.push('رقم الفصل مش موجود في المادة — '+id);}
+  else if(q.lesson!=null&&(typeof q.lesson!=='number'||q.lesson<0||q.lesson>=chs[q.ch].l)){
+    bad.push('رقم الدرس '+n(q.lesson)+' مش موجود في الفصل — '+id);
+  }
+  return bad;
+}
+/* الأسئلة السليمة بس: البايظ بيتشال من العرض ويتعرض في الشريط الأحمر */
+function mcqSafe(k){
+  var list=mcqOf(k),out=[],seen={};
+  for(var i=0;i<list.length;i++){
+    var q=list[i];
+    if(!q||!q.id){continue;}
+    var id=String(q.id);
+    if(seen[id]){continue;}
+    seen[id]=1;
+    if(qProblems(q,k).length){continue;}
+    out.push(q);
+  }
+  return out;
+}
+function mcqIssues(){
+  var bad=[],seen={},ks=keys();
+  for(var i=0;i<ks.length;i++){
+    var k=ks[i],list=mcqOf(k);
+    for(var j=0;j<list.length;j++){
+      var q=list[j]||{},id=q.id?String(q.id):'(سؤال من غير كود)';
+      if(!q.id){bad.push('سؤال من غير كود — '+SUBJECTS[k].short);}
+      else if(seen[id]){bad.push('الكود مكرر في أكتر من سؤال — '+id);}
+      else{seen[id]=1;}
+      bad=bad.concat(qProblems(q,k));
+    }
+  }
+  return bad;
+}
+function mcqWarnBar(){
+  var bad=mcqIssues();
+  if(!bad.length){return '';}
+  return '<div class="ewarn"><b>مشكلة في أسئلة الاختيار من متعدد — لازم تتصلّح قبل ما الطلبة تشوفها:</b><br>'
+   +bad.map(function(x){return '• '+x;}).join('<br>')+'</div>';
+}
+
+function bankSeg(){
+  var e=(BANK_MODE==='essay');
+  return '<div class="seg" style="margin-bottom:12px">'
+   +'<a class="'+(!e?'on':'')+'" href="#bank" data-go="bank" data-qmode="mcq">'+ico(IC.bank,14)+'اختيار من متعدد</a>'
+   +'<a class="'+(e?'on':'')+'" href="#bank" data-go="bank" data-qmode="essay">'+ico(IC.book,14)+'مقالي</a>'
+   +'</div>';
+}
+
+/* ---------------- بنك الاختيار من متعدد ---------------- */
+function mcqBank(){
+  var ks=keys(),all=allMcq(),shown=0;
+  for(var i=0;i<all.length;i++){if(MCQ_FILTER==='all'||all[i].q.type===MCQ_FILTER){shown++;}}
+  var st=Store.mcqStats(ks),pts=0;
+  for(var p2=0;p2<ks.length;p2++){pts+=Store.mcqPoints(ks[p2]);}
+  var body,badN=mcqIssues().length;
+
+  if(!all.length&&badN){
+    body='<div class="board" style="padding:28px 18px;text-align:center">'
+     +'<div style="width:54px;height:54px;border-radius:17px;background:#fdecec;display:grid;place-items:center;margin:0 auto 12px;color:#a3241b">'+ico(IC.warn,22)+'</div>'
+     +'<h3 style="font-size:17px;font-weight:800">الأسئلة اللي في البنك كلها فيها مشاكل</h3>'
+     +'<p class="note2" style="max-width:400px;margin:8px auto 0">اتشالت من العرض لحد ما تتصلّح، عشان الطالب ميشوفش سؤال ناقص. تفاصيل كل سؤال في الشريط الأحمر فوق.</p>'
+     +'</div>';
+  }else if(!all.length){
+    body='<div class="board" style="padding:26px 18px">'
+     +'<div style="text-align:center">'
+     +'<div style="width:54px;height:54px;border-radius:17px;background:#f4efe2;display:grid;place-items:center;margin:0 auto 12px;color:#7a6b4d">'+ico(IC.bank,22)+'</div>'
+     +'<h3 style="font-size:17px;font-weight:800">مفيش أسئلة اختيار من متعدد لسه</h3>'
+     +'<p class="note2" style="max-width:410px;margin:8px auto 0">البنك بينزل فاضي عن قصد: مش بنكتب أسئلة من عندنا ولا بنخترع محتوى. الأسئلة بتيجي من المؤلف، وكل سؤال بيتفحص قبل ما يظهر للطلبة — أربعة اختيارات، إجابة صح واحدة، مرجع صفحة، وسطر توضيح.</p>'
+     +'</div>'
+     +'<div class="tplbox"><div class="tplh">للكاتب — حقول السؤال</div>'
+     +'<div class="tplf">'
+     +'<div><code>id</code><span>كود فريد للسؤال، ميتكررش في أي مادة</span></div>'
+     +'<div><code>ch</code><span>رقم الفصل، يبدأ من ٠</span></div>'
+     +'<div><code>lesson</code><span>رقم الدرس جوه الفصل، يبدأ من ٠</span></div>'
+     +'<div><code>type</code><span>recall / fahm / istinbat / rabt</span></div>'
+     +'<div><code>diff</code><span>سهل / متوسط / صعب</span></div>'
+     +'<div><code>q</code><span>نص السؤال</span></div>'
+     +'<div><code>options</code><span>أربعة اختيارات بالظبط</span></div>'
+     +'<div><code>correct</code><span>رقم الإجابة الصح، من ٠ لـ ٣</span></div>'
+     +'<div><code>ref</code><span>مرجع الصفحة</span></div>'
+     +'<div><code>why</code><span>سطر التوضيح اللي بيظهر بعد الإجابة</span></div>'
+     +'</div>'
+     +'<p class="note2">الشكل الكامل جاهز في تعليق «بنك أسئلة الاختيار من متعدد» فوق في كود الصفحة — انسخه واملأه. أي سؤال ناقص أو غلط هيطلع شريط أحمر هنا وفي شاشة الحل باسم السؤال، ومش هيتساب للطالب.</p></div>'
+     +'</div>';
+  }else if(!shown){
+    body='<div class="board" style="padding:26px 18px;text-align:center">'
+     +'<h3 style="font-size:16px;font-weight:800">مفيش أسئلة من النوع ده لسه</h3>'
+     +'<p class="note2">جرّب نوع تاني، أو <a href="#bank" data-go="bank" data-mtype="all" style="color:var(--pri);font-weight:700">شوف كل الأنواع ›</a></p></div>';
+  }else{
+    body=ks.map(function(k){
+      var s=SUBJECTS[k];
+      var list=mcqSafe(k).filter(function(q){return MCQ_FILTER==='all'||q.type===MCQ_FILTER;});
+      if(!list.length){return '';}
+      var chHtml='',firstCh=true;
+      for(var ci=0;ci<s.chapters.length;ci++){
+        var inCh=list.filter(function(q){return q.ch===ci;});
+        if(!inCh.length){continue;}
+        var lis=[];
+        for(var j=0;j<inCh.length;j++){
+          var lj=(inCh[j].lesson==null?0:inCh[j].lesson);
+          if(lis.indexOf(lj)<0){lis.push(lj);}
+        }
+        lis.sort(function(a,b){return a-b;});
+        var lHtml=lis.map(function(li){
+          var inL=inCh.filter(function(q){return (q.lesson==null?0:q.lesson)===li;});
+          var rows=inL.map(function(q,j){
+            var rec=Store.mcqRec(q.id);
+            var state=(rec&&rec.w>0)?(rec.r?'<span class="okbad">اتحلّت</span>':'<span class="cntbad">غلطت فيها '+n(rec.w)+'</span>'):'';
+            var link=(q.type==='rabt'&&q.links&&q.links.length)?'<span class="chip" style="background:#f3eefc;color:#5b3d8a">بيربط: '+q.links.join(' · ')+'</span>':'';
+            return '<a class="qrow2" href="#q-'+k+'-'+ci+'-'+li+'-'+j+'" data-go="q-'+k+'-'+ci+'-'+li+'-'+j+'">'
+             +'<span class="qnum">'+n(j+1)+'</span>'
+             +'<span class="qbody"><span class="qt2">'+trunc(q.q,80)+'</span>'
+             +'<span class="qmeta">'+typeChip(q)
+             +(q.diff?'<span class="chip" style="background:#f4efe2;color:#7a6b4d">'+esc(q.diff)+'</span>':'')
+             +(q.ref?'<span class="chip" style="background:#f4efe2;color:#7a6b4d">'+esc(q.ref)+'</span>':'')
+             +link+state+'</span></span></a>';
+          }).join('');
+          return '<div class="lrow"><span class="lnm">درس '+n(li+1)+'</span><span>'+n(inL.length)+' سؤال</span>'
+           +'<a href="#q-'+k+'-'+ci+'-'+li+'" data-go="q-'+k+'-'+ci+'-'+li+'">ابدأ الدرس ›</a></div>'+rows;
+        }).join('');
+        chHtml+='<div class="mchap'+(firstCh?' first':'')+'">'
+         +'<div class="mch"><b>'+esc(s.chapters[ci].n)+'</b><span>'+n(inCh.length)+' سؤال</span>'
+         +'<a class="btn sm" href="#q-'+k+'-'+ci+'" data-go="q-'+k+'-'+ci+'">ابدأ الفصل</a></div>'
+         +lHtml+'</div>';
+        firstCh=false;
+      }
+      return '<div class="board" style="margin-top:12px"><div class="sect" style="margin:2px 0 6px"><h3>'+s.short+'</h3>'
+       +'<span class="chip" style="background:#eaf3f2;color:#0f6b6e">'+n(list.length)+' سؤال</span></div>'+chHtml+'</div>';
+    }).join('');
+  }
+
+  var statCard='<div class="stats" style="margin-top:14px">'
+   +'<div class="stat"><div class="sq t">'+ico(IC.bank)+'</div><div><b>'+n(all.length)+'</b><span>سؤال في البنك</span></div></div>'
+   +'<div class="stat"><div class="sq g">'+ico(IC.chart)+'</div><div><b>'+n(pts)+'</b><span>نقطة من الاختيار</span></div></div>'
+   +'<div class="stat"><div class="sq o">'+ico(IC.warn)+'</div><div><b>'+n(st.open)+'</b><span>خطأ لسه متحلّ</span></div></div>'
+   +'<div class="stat"><div class="sq p">'+ico(IC.up)+'</div><div><b>'+n(st.done)+'</b><span>خطأ اتحلّ</span></div></div>'
+   +'</div>';
+
+  return '<div class="wrap">'+sidebar('bank')+'<main>'
+   +topbar('بنك الأسئلة','اختيار من متعدد · تصحيح فوري وسطر توضيح بعد كل إجابة',null)
+   +'<div class="scope">'+dot('#0f6b6e')+'<span>الاختيار من متعدد <b>بيدخل الترتيب بالنقطة الكاملة</b> · المقالي بنص الوزن</span></div>'
+   +bankSeg()
+   +mcqWarnBar()
+   +typeFilterRowMcq(all)
+   +body
+   +statCard
+   +'</main></div>'+mobnav();
+}
+
+function typeFilterRowMcq(all){
+  var counts={all:all.length};
+  for(var i=0;i<all.length;i++){var k=all[i].q.type;counts[k]=(counts[k]||0)+1;}
+  var chips='<a class="'+(MCQ_FILTER==='all'?'on':'')+'" href="#bank" data-go="bank" data-mtype="all">كل الأنواع<span class="cnt">'+n(counts.all||0)+'</span></a>';
+  for(var j=0;j<QTYPES.length;j++){
+    var t=QTYPES[j];
+    chips+='<a class="'+(MCQ_FILTER===t.key?'on':'')+'" href="#bank" data-go="bank" data-mtype="'+t.key+'">'+(t.key==='rabt'?'ربط':t.name)+'<span class="cnt">'+n(counts[t.key]||0)+'</span></a>';
+  }
+  return '<div class="frow"><span class="flab">النوع</span><div class="seg tseg" style="margin:0">'+chips+'</div></div>';
+}
+
+/* ---------------- شاشة الحل ---------------- */
+function quizKeyTitle(key){
+  if(key==='q-errors'||key==='errors'){return {t:'امتحان الأخطاء',s:'الأسئلة اللي غلطت فيها بس · من غير وقت'};}
+  if(key.indexOf('q1-')===0){
+    var f=mcqById(key.slice(3));
+    return {t:'سؤال واحد',s:(f?SUBJECTS[f.k].short+' · ':'')+'تصحيح فوري'};
+  }
+  var p=key.slice(2).split('-'),k=p[0],s=SUBJECTS[k],ch=s.chapters[+p[1]];
+  if(p.length>=3){return {t:'درس '+n(+p[2]+1),s:s.short+' · '+ch.n};}
+  return {t:'أسئلة الفصل',s:s.short+' · '+ch.n};
+}
+function quizList(key){
+  if(key==='q-errors'||key==='errors'){
+    return Store.mcqWrong(keys()).map(function(r){return String(r.q.id);});
+  }
+  if(key.indexOf('q1-')===0){return [key.slice(3)];}
+  var p=key.slice(2).split('-'),k=p[0],ci=+p[1];
+  var list=mcqSafe(k).filter(function(q){return q.ch===ci&&(p.length<3||(q.lesson==null?0:q.lesson)===+p[2]);});
+  list.sort(function(a,b){return (a.lesson==null?0:a.lesson)-(b.lesson==null?0:b.lesson);});
+  return list.map(function(q){return String(q.id);});
+}
+function quizRouteOK(id){
+  if(id==='errors'){return true;}
+  if(id==='q-errors'){return true;}
+  if(id.indexOf('q1-')===0){return !!mcqById(id.slice(3));}
+  if(id.indexOf('q-')!==0){return false;}
+  var p=id.slice(2).split('-');
+  if(p.length<2||p.length>4){return false;}
+  var k=p[0];
+  if(keys().indexOf(k)<0){return false;}
+  var chs=SUBJECTS[k].chapters,ci=+p[1];
+  if(isNaN(ci)||ci<0||ci>=chs.length){return false;}
+  if(p.length>=3){var li=+p[2];if(isNaN(li)||li<0||li>=chs[ci].l){return false;}}
+  if(p.length===4){var st=+p[3];if(isNaN(st)||st<0){return false;}}
+  return true;
+}
+function quizStart(key){
+  var ids=quizList(key);
+  QUIZ={key:key,ids:ids,i:0,ans:[],done:false};
+  return QUIZ;
+}
+function quizView(route){
+  var start=0;
+  if(route!=='q-errors'&&route.indexOf('q1-')!==0){
+    var pp=route.slice(2).split('-');
+    if(pp.length===4){start=+pp[3];}
+  }
+  if(!QUIZ||QUIZ.key!==route){
+    quizStart(route);
+    if(start>0&&start<QUIZ.ids.length){QUIZ.i=start;}
+  }
+  var st=QUIZ,tt=quizKeyTitle(route);
+  var active=(route==='q-errors')?'errors':'bank';
+  var pill=(route==='q-errors')?null:(route.indexOf('q1-')===0?(mcqById(route.slice(3))||{k:null}).k:route.slice(2).split('-')[0]);
+  var head='<div class="wrap">'+sidebar(active)+'<main>'
+   +topbar(tt.t,tt.s,pill||null)
+   +'<div class="scope">'+dot('#0f6b6e')+'<span>'+(route==='q-errors'?'أسئلة غلطت فيها قبل كده · <b>صح في المراجعة = نقطة واحدة</b>':'<b>مفيش وقت ولا ضغط</b> · كل إجابة بتتصحح على طول')+'</span></div>'
+   +mcqWarnBar();
+  var inner;
+  if(!st.ids.length){inner=quizEmpty(route);}
+  else if(st.done||st.i>=st.ids.length){inner=quizResult(st);}
+  else{inner=quizCard(st);}
+  return head+inner+'</main></div>'+mobnav();
+}
+
+function quizEmpty(route){
+  var back=(route==='q-errors')
+   ?'<a class="btn acc" href="#errors" data-go="errors">ارجع لبنك الأخطاء</a>'
+   :'<a class="btn acc" href="#bank" data-go="bank">ارجع لبنك الأسئلة</a>';
+  var t=(route==='q-errors')?'مفيش أخطاء محفوظة لسه':'مفيش أسئلة على الجزء ده لسه';
+  var p=(route==='q-errors')
+   ?'أول ما تجاوب غلط في أي سؤال، السؤال بيدخل هنا لوحده، وتقدر تمتحن نفسك فيه بس.'
+   :'البنك بينزل فاضي عن قصد. الأسئلة بتيجي من المؤلف، ومش بنخترع أسئلة عشان الشاشة تبان مليانة.';
+  return '<div class="board" style="padding:28px 18px;text-align:center">'
+   +'<div style="width:54px;height:54px;border-radius:17px;background:#f4efe2;display:grid;place-items:center;margin:0 auto 12px;color:#7a6b4d">'+ico(IC.bank,22)+'</div>'
+   +'<h3 style="font-size:17px;font-weight:800">'+t+'</h3>'
+   +'<p class="note2" style="max-width:360px;margin:8px auto 14px">'+p+'</p>'
+   +back+'</div>';
+}
+
+function quizCard(st){
+  var found=mcqById(st.ids[st.i]);
+  if(!found){return '<div class="board">السؤال ده مش موجود في البنك. <a href="#bank" data-go="bank" style="color:var(--pri);font-weight:700">ارجع للبنك ›</a></div>';}
+  var q=found.q,k=found.k,s=SUBJECTS[k],a=st.ans[st.i],answered=!!a;
+  var opts=(q.options||[]).map(function(o,idx){
+    var cls='qopt';
+    if(answered){
+      if(idx===q.correct){cls+=' right';}
+      else if(idx===a.pick){cls+=' wrong';}
+      else{cls+=' dim';}
+    }
+    var mark=answered?(idx===q.correct?'✓':(idx===a.pick?'✕':'')):'';
+    return '<button type="button" class="'+cls+'" data-opt="'+idx+'"'+(answered?' disabled':'')+'>'
+     +'<span class="ol">'+['أ','ب','ج','د'][idx]+'</span>'
+     +'<span class="ot">'+esc(o)+'</span>'
+     +(mark?'<span class="om">'+mark+'</span>':'')+'</button>';
+  }).join('');
+  var fb='';
+  if(answered){
+    var ttl=a.ok?(a.pts?('صح · +'+n(a.pts)+' نقطة'):'صح'):'غلط';
+    fb='<div class="fb '+(a.ok?'ok':'no')+'">'
+     +'<div class="fbh">'+ttl+'</div>'
+     +'<div class="fbt">الإجابة الصح: <b>'+esc((q.options||[])[q.correct]||'')+'</b></div>'
+     +'<div class="fbw">'+esc(q.why||'')+'</div>'
+     +(a.ok?'':'<div class="fbn">السؤال ده اتحفظ في بنك الأخطاء، وهتقدر تمتحن نفسك فيه لوحدك.</div>')
+     +'</div>';
+  }
+  var done=st.i+(answered?1:0);
+  var pct=Math.round(done/st.ids.length*100);
+  var last=(st.i===st.ids.length-1);
+  return '<div class="qwrap">'
+   +'<div class="qtop"><span class="qprog">سؤال '+n(st.i+1)+' من '+n(st.ids.length)+'</span>'
+   +'<span class="bar qbar"><i style="width:'+pct+'%"></i></span>'
+   +'<span class="qprog">'+n(pct)+'٪</span></div>'
+   +'<div class="board eq" style="gap:10px">'
+   +'<div class="ehead">'+typeChip(q)
+   +(q.diff?'<span class="chip" style="background:#f4efe2;color:#7a6b4d">'+esc(q.diff)+'</span>':'')
+   +(q.ref?'<span class="chip" style="background:#f4efe2;color:#7a6b4d">'+esc(q.ref)+'</span>':'')
+   +'<span class="chip" style="background:#eaf3f2;color:#0f6b6e">'+s.short+'</span></div>'
+   +((q.type==='rabt'&&q.links&&q.links.length)?'<div class="elinks">'+ico(IC.book,14)+'<span>بيربط بين الدروس دي: <b>'+q.links.join(' · ')+'</b></span></div>':'')
+   +'<p class="qtext">'+esc(q.q)+'</p>'
+   +'<div class="qopts">'+opts+'</div>'
+   +fb
+   +(answered?('<div class="qfoot"><a class="btn ghost" style="background:#f4efe2;color:#41585a;box-shadow:none" href="#bank" data-go="bank">اطلع من غير ما تكمّل</a>'
+     +'<button class="btn acc" style="margin-inline-start:auto" data-qnext="1">'+(last?'شوف النتيجة':'السؤال اللي بعده')+' ›</button></div>'):'')
+   +'</div></div>';
+}
+
+function quizResult(st){
+  var right=0,pts=0,total=st.ids.length;
+  for(var i=0;i<st.ans.length;i++){
+    if(st.ans[i]){if(st.ans[i].ok){right++;}pts+=st.ans[i].pts||0;}
+  }
+  var pct=total?Math.round(right/total*100):0;
+  var rows=st.ids.map(function(id,i){
+    var f=mcqById(id);
+    if(!f){return '';}
+    var q=f.q,a=st.ans[i];
+    var st2=a?(a.ok?'<span class="ok2">صح</span>':'<span class="no2">غلط</span>'):'<span class="mut">متجاوبش</span>';
+    return '<div class="qrev '+(a?(a.ok?'r-ok':'r-no'):'')+'">'
+     +'<div class="qrv-h"><span class="qnum">'+n(i+1)+'</span><span class="qt2">'+esc(q.q)+'</span></div>'
+     +'<div class="qrv-m">'+typeChip(q)+(q.ref?'<span class="chip" style="background:#f4efe2;color:#7a6b4d">'+esc(q.ref)+'</span>':'')+st2+'</div>'
+     +'<div class="qrv-a">الإجابة الصح: <b>'+esc((q.options||[])[q.correct]||'')+'</b></div>'
+     +'<div class="qrv-w">'+esc(q.why||'')+'</div>'
+     +'</div>';
+  }).join('');
+  var wrong=total-right;
+  return '<div class="qres"><div class="r1"><span class="chip" style="background:rgba(255,255,255,.16);color:#eafcfb">نتيجتك</span>'
+   +'<b class="big">'+n(right)+' من '+n(total)+'</b><span class="sc-pct">'+n(pct)+'٪</span></div>'
+   +'<div class="sc-bar"><i style="width:'+pct+'%"></i></div>'
+   +'<p>'+n(pts)+' نقطة من الجلسة دي. الأسئلة اللي غلطت فيها اتحفظت في بنك الأخطاء، ولو حليتها صح في المراجعة بتتحسب '+n(1)+' نقطة وتتعلّم إنها اتحلّت.</p></div>'
+   +'<div class="sect" style="margin-top:16px"><h3>مراجعة سؤال بسؤال</h3><span class="mut" style="font-size:11px;font-weight:600">'+n(wrong)+' غلط</span></div>'
+   +'<div class="board" style="display:grid;gap:8px">'+rows+'</div>'
+   +'<div class="qfoot" style="margin-top:14px">'
+   +'<button class="btn" data-qreset="1" style="background:#f4efe2;color:#41585a">حل تاني من الأول</button>'
+   +(wrong?'<a class="btn acc" href="#q-errors" data-go="q-errors">امتحن نفسك في اللي غلطت فيه بس</a>':'')
+   +'<a class="btn" href="#bank" data-go="bank" style="background:#f4efe2;color:#41585a;margin-inline-start:auto">بنك الأسئلة</a>'
+   +'</div>';
+}
+
+/* ---------------- بنك الأخطاء ---------------- */
+function errorsView(){
+  var ks=keys(),rows=Store.mcqWrong(ks),st=Store.mcqStats(ks);
+  var list=rows.filter(function(r){
+    if(ERR_FILTER==='all'){return true;}
+    return ERR_FILTER==='done'?!!r.rec.r:!r.rec.r;
+  });
+  var seg='<div class="seg" style="margin-bottom:12px">'
+   +'<a class="'+(ERR_FILTER==='open'?'on':'')+'" href="#errors" data-go="errors" data-err="open">لسه متحلّة<span class="cnt">'+n(st.open)+'</span></a>'
+   +'<a class="'+(ERR_FILTER==='done'?'on':'')+'" href="#errors" data-go="errors" data-err="done">اتحلّت<span class="cnt">'+n(st.done)+'</span></a>'
+   +'<a class="'+(ERR_FILTER==='all'?'on':'')+'" href="#errors" data-go="errors" data-err="all">الكل<span class="cnt">'+n(st.questions)+'</span></a>'
+   +'</div>';
+
+  var head='<div class="wrap">'+sidebar('errors')+'<main>'
+   +topbar('بنك الأخطاء','كل سؤال غلطت فيه، بعدد مرات الغلط، وتاريخ آخر مرة',null)
+   +'<div class="scope">'+dot('#d9822b')+'<span>الغلط بيتحفظ لوحده على جهازك، وبيتزامن مع حسابك أول ما النت يرجع</span></div>'
+   +mcqWarnBar();
+
+  if(!rows.length){
+    return head
+     +'<div class="board" style="padding:28px 18px;text-align:center">'
+     +'<div style="width:54px;height:54px;border-radius:17px;background:#f4efe2;display:grid;place-items:center;margin:0 auto 12px;color:#7a6b4d">'+ico(IC.err,22)+'</div>'
+     +'<h3 style="font-size:17px;font-weight:800">مفيش أخطاء محفوظة</h3>'
+     +'<p class="note2" style="max-width:360px;margin:8px auto 14px">أول ما تحل أسئلة اختيار من متعدد وتغلط في سؤال، السؤال بيدخل هنا لوحده بعدد مرات الغلط، وتقدر تمتحن نفسك فيه بس.</p>'
+     +'<a class="btn acc" href="#bank" data-go="bank">روح لبنك الأسئلة</a></div>'
+     +'</main></div>'+mobnav();
+  }
+
+  var cards='<div class="stats" style="margin-top:0">'
+   +'<div class="stat"><div class="sq o">'+ico(IC.err)+'</div><div><b>'+n(st.questions)+'</b><span>سؤال غلطت فيه</span></div></div>'
+   +'<div class="stat"><div class="sq p">'+ico(IC.warn)+'</div><div><b>'+n(st.misses)+'</b><span>مرة غلط</span></div></div>'
+   +'<div class="stat"><div class="sq t">'+ico(IC.rev)+'</div><div><b>'+n(st.open)+'</b><span>لسه مش متحلّة</span></div></div>'
+   +'<div class="stat"><div class="sq g">'+ico(IC.up)+'</div><div><b>'+n(st.done)+'</b><span>اتحلّت</span></div></div>'
+   +'</div>';
+
+  var retry='<div class="board" style="margin-top:2px;display:grid;gap:9px">'
+   +'<div class="sect" style="margin:0;flex-wrap:wrap;gap:6px"><h3>امتحن نفسك في اللي غلطت فيه بس</h3><span class="chip" style="background:#fdf0e1;color:#8a5a12;flex:none;white-space:nowrap">'+n(rows.length)+' سؤال</span></div>'
+   +'<p class="note2" style="margin:0">الامتحان بيتبني من أسئلة أخطائك بس، من غير أي سؤال تاني. صح في المراجعة = نقطة واحدة، والسؤال بيتعلّم «اتحلّت» من غير ما تاريخه يتمسح.</p>'
+   +'<a class="btn acc wide2" href="#q-errors" data-go="q-errors">امتحن نفسك في اللي غلطت فيه بس</a>'
+   +'</div>';
+
+  var groups=[];
+  for(var i=0;i<list.length;i++){
+    var r=list[i],g=null,x,ch=null;
+    for(x=0;x<groups.length;x++){if(groups[x].k===r.k){g=groups[x];break;}}
+    if(!g){g={k:r.k,n:0,misses:0,open:0,chs:[]};groups.push(g);}
+    g.n++;g.misses+=r.rec.w||0;if(!r.rec.r){g.open++;}
+    for(x=0;x<g.chs.length;x++){if(g.chs[x].ci===r.q.ch){ch=g.chs[x];break;}}
+    if(!ch){ch={ci:r.q.ch,rows:[]};g.chs.push(ch);}
+    ch.rows.push(r);
+  }
+
+  var body=groups.map(function(g){
+    var s=SUBJECTS[g.k];
+    var chs=g.chs.map(function(c){
+      var rowsHtml=c.rows.map(function(r){
+        var q=r.q,rec=r.rec;
+        var badge=rec.r?'<span class="okbad">اتحلّت · '+fmtDate(rec.ra)+'</span>':'<span class="cntbad">غلطت فيها '+timesW(rec.w)+'</span>';
+        return '<div class="erow2">'
+         +'<div class="erw-h"><span class="qnum">'+n(c.rows.indexOf(r)+1)+'</span><span class="qt2">'+esc(q.q)+'</span></div>'
+         +'<div class="erw-m">'+typeChip(q)
+         +(q.diff?'<span class="chip" style="background:#f4efe2;color:#7a6b4d">'+esc(q.diff)+'</span>':'')
+         +(q.ref?'<span class="chip" style="background:#f4efe2;color:#7a6b4d">'+esc(q.ref)+'</span>':'')
+         +badge
+         +'<span>آخر مرة '+fmtDate(rec.last||rec.at)+'</span></div>'
+         +'<div class="erw-a">الإجابة الصح: <b>'+esc((q.options||[])[q.correct]||'')+'</b></div>'
+         +'<div class="erw-w">'+esc(q.why||'')+'</div>'
+         +'<div class="erw-f"><a class="btn sm" style="background:#f4efe2;color:#41585a" href="#q1-'+q.id+'" data-go="q1-'+q.id+'">حل السؤال ده تاني ›</a>'
+         +(rec.r?'<span class="mut" style="font-size:10.5px;font-weight:700">تاريخ الغلط محفوظ</span>':'')+'</div>'
+         +'</div>';
+      }).join('');
+      var chName=(s.chapters[c.ci]&&s.chapters[c.ci].n)||'أسئلة عامة';
+      return '<div class="mchap'+(c===g.chs[0]?' first':'')+'">'
+       +'<div class="mch"><b>'+esc(chName)+'</b><span>'+n(c.rows.length)+' سؤال</span>'
+       +'<a class="btn sm" href="#q-'+g.k+'-'+c.ci+'" data-go="q-'+g.k+'-'+c.ci+'">حل الفصل ده</a></div>'
+       +rowsHtml+'</div>';
+    }).join('');
+    return '<div class="board" style="margin-top:12px"><div class="sect" style="margin:2px 0 6px"><h3>'+s.short+'</h3>'
+     +'<span class="chip" style="background:#fdecec;color:#a3241b">'+n(g.open)+' لسه متحلّ</span></div>'+chs+'</div>';
+  }).join('');
+
+  var perSubj=st.bySubj.map(function(b){
+    var s=SUBJECTS[b.k],pct=b.n?Math.round(b.open/b.n*100):0;
+    return '<div class="sp">'+dot(s.color)+'<span style="font-size:12px;font-weight:700">'+s.short+'</span>'
+     +'<span class="bar"><i style="width:'+pct+'%;background:'+s.color+'"></i></span><b>'+n(b.open)+' من '+n(b.n)+'</b></div>';
+  }).join('');
+
+  return head
+   +cards
+   +retry
+   +'<div class="sect"><h3>أخطاءك</h3><span class="mut" style="font-size:11px;font-weight:600">'+n(list.length)+' سؤال</span></div>'
+   +seg
+   +(list.length?body:'<div class="board" style="padding:22px 18px;text-align:center"><h3 style="font-size:15px;font-weight:800">مفيش أسئلة في القسم ده</h3><p class="note2">غيّر الفلتر فوق عشان تشوف الباقي.</p></div>')
+   +'<div class="board" style="margin-top:12px"><div class="sect" style="margin:2px 0 8px"><h3>أخطاؤك في كل مادة</h3><span class="chip" style="background:#eaf3f2;color:#0f6b6e">لسه متحلّة</span></div>'
+   +'<div class="split">'+perSubj+'<div class="tot2"><span>المجموع</span><span>'+n(st.open)+' من '+n(st.questions)+'</span></div></div>'
+   +'<p class="note2">العمود بيوضّح نسبة الأسئلة اللي لسه محتاجة مراجعة في كل مادة. لو حليت السؤال صح في المراجعة، بيتنقل لـ«اتحلّت» وتاريخه بيفضل محفوظ.</p></div>'
+   +'</main></div>'+mobnav();
+}
+
+/* ---------------- أفعال الحل ---------------- */
+function answerMcq(pick){
+  if(!QUIZ||QUIZ.done){return;}
+  if(QUIZ.ans[QUIZ.i]){return;}
+  var f=mcqById(QUIZ.ids[QUIZ.i]);
+  if(!f){return;}
+  var r=Store.mcqAnswer(f.k,f.q.id,pick,f.q.correct);
+  QUIZ.ans[QUIZ.i]={pick:pick,ok:r.ok,pts:r.pts};
+  paint();
+  Store.syncProgress().then(function(ok){
+    if(!ok){showNet('إجابتك اتحفظت على الجهاز بس مش اترفعت للسيرفر. هتترفع أول ما النت يرجع.');}
+    else{hideNet();}
+  });
+}
+function quizNext(){
+  if(!QUIZ){return;}
+  if(QUIZ.i<QUIZ.ids.length-1){QUIZ.i++;paint();}
+  else{QUIZ.done=true;paint();}
+}
+function quizReset(){
+  if(!QUIZ){return;}
+  quizStart(QUIZ.key);
+  paint();
+}
+
+function esc(t){
+  return String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+function essayCount(){
+  var ta=document.getElementById('e-text'),c=document.getElementById('e-count'),b=document.getElementById('e-submit');
+  if(!ta){return;}
+  var len=(ta.value||'').trim().length;
+  if(c){c.textContent=len<20?('محتاج ٢٠ حرف على الأقل · '+n(len)):(n(len)+' حرف · تمام');c.classList.toggle('ok',len>=20);}
+  if(b){b.disabled=len<20;}
+}
+
+function submitEssayNow(){
+  if(ROUTE.indexOf('e-')!==0){return;}
+  var id=ROUTE.slice(2),found=essayById(id);
+  if(!found){return;}
+  var ta=document.getElementById('e-text');
+  if(!ta){return;}
+  var text=(ta.value||'').trim();
+  if(text.length<20){return;}
+  var result=markEssay(found.q,text);
+  Store.submitEssay(id,text,result);
+  paint();
+  Store.syncProgress().then(function(ok){
+    if(!ok){showNet('إجابتك اتحفظت على الجهاز بس مش اترفعت للسيرفر. افتح الصفحة تاني لما النت يرجع.');}
+    else{hideNet();}
+  });
+}
 
 /* tap support on older in-app browsers without Element.closest */
 (function(){
@@ -714,17 +2270,31 @@ var BOARD=[
   }
 })();
 
-var S={name:'محمد',phone:'',track:'eng',spec:'cs'};
+var S=null;
 var ROUTE='login';
 
 function n(x){return String(x).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d];});}
-function keys(){return ['ar','en','hi',S.spec];}
+function keys(){
+  if(!S){return [];}
+  if(S.grade==='g1'){return ['ar','en','hi','math1','sci1','phi1'];}
+  return ['ar','en','hi',S.spec];
+}
+function heroKey(){
+  if(!S){return 'ar';}
+  if(S.grade==='g1'){return 'ar';}
+  return S.spec;
+}
+function todayAr(){
+  var days=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+  var months=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+  var d=new Date();
+  return days[d.getDay()]+' '+n(d.getDate())+' '+months[d.getMonth()];
+}
+function gradeName(){return S&&S.grade==='g1'?'أولى ثانوي':'تانية بكالوريا';}
+function gradeLabel(){if(!S){return '';}return S.grade==='g1'?'أولى ثانوي':('تانية بكالوريا · '+trackOf(S.track).tiny);}
+function extras(){return S&&S.grade==='g1'?EXTRA_G1:EXTRA;}
 function trackOf(k){for(var i=0;i<TRACKS.length;i++){if(TRACKS[i].key===k)return TRACKS[i];}return TRACKS[0];}
-function prog(k){var s=SUBJECTS[k],t=0,d=0;s.chapters.forEach(function(c){t+=c.l;d+=c.d;});return {t:t,d:d,pct:Math.round(d/t*100)};}
-function totalPct(){var t=0,d=0;keys().forEach(function(k){var p=prog(k);t+=p.t;d+=p.d;});return {t:t,d:d,pct:Math.round(d/t*100)};}
-function totalPts(){var s=0;keys().forEach(function(k){s+=SUBJECTS[k].pts;});return s;}
-function bestKey(){var b=keys()[0];keys().forEach(function(k){if(SUBJECTS[k].pts>SUBJECTS[b].pts)b=k;});return b;}
-function first(){return (S.name||'محمد').split(' ')[0];}
+function first(){return (S&&S.name?S.name:'طالب').split(' ')[0];}
 function dot(c){return '<span class="sdot" style="background:'+c+'"></span>';}
 function ico(d,w){return '<svg class="ico" viewBox="0 0 24 24"'+(w?' style="width:'+w+'px;height:'+w+'px"':'')+'><path d="'+d+'"/></svg>';}
 var IC={
@@ -741,50 +2311,52 @@ var IC={
  chart:'M4 19V9M10 19V5M16 19v-6M22 19H2',
  up:'M12 3v18M5 8l7-5 7 5',
  warn:'M12 8v5M12 16h.01M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z',
- clock:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M12 7v5l3 2'
+ clock:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M12 7v5l3 2',
+ exit:'M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l-5-5 5-5M5 12h10'
 };
-
-function navIcons(){return [
- ['الخطة',IC.cal],['بنك الأسئلة',IC.bank],['بنك الأخطاء',IC.err],['أدائي',IC.perf]
-];}
+function navIcons(){return [['الخطة','',IC.cal],['بنك الأسئلة','bank',IC.bank],['بنك الأخطاء','errors',IC.err],['أدائي','',IC.perf]];}
 
 function sidebar(active){
-  var rows=keys().map(function(k){var s=SUBJECTS[k];return '<a class="'+(active===k?'on':'')+'" data-go="s-'+k+'">'+dot(s.color)+s.short+'<span class="pct3">'+n(prog(k).pct)+'٪</span></a>';}).join('');
-  var navs=navIcons().map(function(x){return '<a>'+ico(x[1])+x[0]+'</a>';}).join('');
+  var rows=keys().map(function(k){var s=SUBJECTS[k],p=Store.subjectStats(k);return '<a class="'+(active===k?'on':'')+'" href="#s-'+k+'" data-go="s-'+k+'">'+dot(s.color)+s.short+'<span class="pct3">'+n(p.pct)+'٪</span></a>';}).join('');
+  var navs=navIcons().map(function(x){var go=x[1];var on=go&&(active===go||(go==='bank'&&(ROUTE.indexOf('e-')===0||ROUTE.indexOf('q-')===0||ROUTE.indexOf('q1-')===0))||(go==='errors'&&ROUTE==='q-errors'));return '<a'+(on?' class="on"':'')+(go?' href="#'+go+'" data-go="'+go+'"':'')+'>'+ico(x[2])+x[0]+'</a>';}).join('');
   return '<aside>'
-   +'<div class="brand"><div class="mark">م</div><div><b>مذاكرة</b><span>تانية بكالوريا · '+trackOf(S.track).tiny+'</span></div></div>'
+   +'<div class="brand"><div class="mark">م</div><div><b>مذاكرة</b><span>تانية بكالوريا · '+gradeLabel()+'</span></div></div>'
    +'<div class="navlbl" style="margin-top:2px">موادك</div>'
-   +'<nav class="sublist"><a class="'+(active==='all'?'on':'')+'" data-go="mowadi"><span class="sdot all"></span>كل المواد<span class="pct3">'+n(totalPct().pct)+'٪</span></a>'+rows+'</nav>'
+   +'<nav class="sublist"><a class="'+(active==='all'?'on':'')+'" href="#mowadi" data-go="mowadi"><span class="sdot all"></span>كل المواد<span class="pct3">'+n(Store.totals().pct)+'٪</span></a>'+rows+'</nav>'
    +'<nav class="nav">'+navs+'</nav>'
    +'<div class="navlbl">تصفح</div>'
-   +'<nav class="nav"><a class="'+(active==='lb'?'on':'')+'" data-go="lb-all">'+ico(IC.trophy)+'لوحة الشرف</a><a>'+ico(IC.rev)+'مراجعات مستحقة</a><a>'+ico(IC.gear)+'الإعدادات</a></nav>'
-   +'<div class="sidefoot"><div class="streak"><b>١٢ يوم</b><p>سلسلة مذاكرة متواصلة</p></div>'
-   +'<div class="user"><div class="av">'+first().charAt(0)+'</div><div><b style="font-size:13px">'+S.name+'</b><br><span style="font-size:10.5px;opacity:.6">تانية بكالوريا · '+trackOf(S.track).tiny+'</span></div></div></div>'
+   +'<nav class="nav"><a class="'+(active==='lb'?'on':'')+'" href="#lb-all" data-go="lb-all">'+ico(IC.trophy)+'لوحة الشرف</a><a>'+ico(IC.rev)+'مراجعات مستحقة</a><a>'+ico(IC.gear)+'الإعدادات</a></nav>'
+   +'<div class="sidefoot"><div class="streak"><b>'+n(0)+' يوم</b><p>سلسلة مذاكرة متواصلة</p></div>'
+   +'<div class="user"><div class="av">'+first().charAt(0)+'</div><div><b style="font-size:13px">'+S.name+'</b><br><span style="font-size:10.5px;opacity:.6">'+gradeLabel()+'</span></div>'
+   +'<a class="logout" href="#login" data-logout="1" title="تسجيل الخروج" aria-label="تسجيل الخروج">'+ico(IC.exit,15)+'</a></div></div>'
    +'</aside>';
 }
 
 function mobnav(){
-  var a=[['mowadi','موادي',IC.home],['','الخطة',IC.cal],['','الأسئلة',IC.bank],['','الأخطاء',IC.err],['','أدائي',IC.perf]];
-  return '<nav class="mobnav">'+a.map(function(x){return '<a class="'+(x[0]?'on':'')+'"'+(x[0]?' data-go="'+x[0]+'"':'')+'>'+ico(x[2])+x[1]+'</a>';}).join('')+'</nav>';
+  var a=[['mowadi','موادي',IC.home],['','الخطة',IC.cal],['bank','الأسئلة',IC.bank],['errors','الأخطاء',IC.err],['','أدائي',IC.perf]];
+  return '<nav class="mobnav">'+a.map(function(x){
+    var on=x[0]&&(x[0]===ROUTE||(x[0]==='mowadi'&&(ROUTE==='mowadi'||ROUTE.indexOf('s-')===0))||(x[0]==='errors'&&ROUTE==='q-errors')||(x[0]==='bank'&&(ROUTE.indexOf('q-')===0||ROUTE.indexOf('q1-')===0)));
+    return '<a class="'+(on?'on':'')+'"'+(x[0]?' href="#'+x[0]+'" data-go="'+x[0]+'"':'')+'>'+ico(x[2])+x[1]+'</a>';}).join('')+'</nav>';
 }
 
 function avatar(){return '<div class="av" style="width:38px;height:38px">'+first().charAt(0)+'</div>';}
+function logoutBtn(){return '<a class="iconbtn" href="#login" data-logout="1" title="تسجيل الخروج" aria-label="تسجيل الخروج">'+ico(IC.exit)+'</a>';}
 
 function topbar(title,sub,pillKey){
   var pill='';
   if(pillKey){
     var s=SUBJECTS[pillKey];
-    var opts=keys().map(function(k){var o=SUBJECTS[k],p=prog(k);
-      return '<a class="popt'+(k===pillKey?' on':'')+'" data-go="s-'+k+'"><span class="sw" style="background:'+o.color+'">'+o.badge+'</span><span>'+o.short+'<div class="mini2">'+n(o.chapters.length)+' فصول · '+n(p.t)+' درس</div></span><span class="pct2">'+n(p.pct)+'٪</span>'+(k===pillKey?'<span class="tick">✓</span>':'')+'</a>';}).join('');
+    var opts=keys().map(function(k){var o=SUBJECTS[k],p=Store.subjectStats(k);
+      return '<a class="popt'+(k===pillKey?' on':'')+'" href="#s-'+k+'" data-go="s-'+k+'"><span class="sw" style="background:'+o.color+'">'+o.badge+'</span><span>'+o.short+'<div class="mini2">'+n(o.chapters.length)+' فصول · '+n(p.total)+' درس</div></span><span class="pct2">'+n(p.pct)+'٪</span>'+(k===pillKey?'<span class="tick">✓</span>':'')+'</a>';}).join('');
     pill='<div class="pickbox"><button class="subjpill" data-toggle="pick">'+dot(s.color)+s.short+'<svg class="ico chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>'
-      +'<div class="panel"><div class="ph" style="display:flex;justify-content:space-between;align-items:center;padding:6px 8px 8px">غيّر المادة<a data-go="mowadi" style="color:var(--pri);font-weight:700;letter-spacing:0;font-size:11.5px">كل المواد ›</a></div>'+opts+'</div></div>';
+      +'<div class="panel"><div class="ph" style="display:flex;justify-content:space-between;align-items:center;padding:6px 8px 8px">غيّر المادة<a href="#mowadi" data-go="mowadi" style="color:var(--pri);font-weight:700;letter-spacing:0;font-size:11.5px">كل المواد ›</a></div>'+opts+'</div></div>';
   }
   var search=pillKey?('ابحث في '+SUBJECTS[pillKey].short+'…'):'ابحث في كل المواد…';
   return '<div class="top"><div class="ttl"><h1>'+title+'</h1><div class="sub">'+sub+'</div></div>'
    +'<div class="topr">'+pill
    +'<div class="search"><svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>'+search+'</div>'
    +'<div class="iconbtn mobonly">'+ico(IC.trophy)+'</div>'
-   +'<div class="iconbtn">'+ico(IC.bell)+'<span class="dot"></span></div>'+avatar()+'</div></div>';
+   +'<div class="iconbtn">'+ico(IC.bell)+'<span class="dot"></span></div>'+logoutBtn()+'</div></div>';
 }
 
 function ring(pct,color){
@@ -794,109 +2366,162 @@ function ring(pct,color){
    +'<div class="val"><b>'+n(pct)+'٪</b><span>%LBL%</span></div></div>%MINI%</div>';
 }
 
+function lessonLabel(k,nx){
+  var ch=SUBJECTS[k].chapters[nx.ci];
+  return ch.n+' · درس '+n(nx.li+1);
+}
+
 function mowadi(){
-  var ks=keys(), all=totalPct();
-  var hero=SUBJECTS[S.spec], hp=prog(S.spec);
-  var cards=ks.map(function(k){var s=SUBJECTS[k],p=prog(k),nx=s.today;
-    return '<a class="scard" data-go="s-'+k+'" style="--sc:linear-gradient(90deg,'+s.color+','+s.color+'cc)">'
-     +'<div class="hd"><div class="badge" style="background:'+s.color+'">'+s.badge+'</div><div><h4>'+s.name+'</h4><div class="meta">'+n(s.chapters.length)+' فصول · '+n(p.t)+' درس</div></div></div>'
+  var ks=keys(), all=Store.totals(), total=Math.floor(Store.rankTotal());
+  var hk=heroKey(), hero=SUBJECTS[hk];
+  var tdone=hero.li?Store.isDone(hk,hero.li[0],hero.li[1]):false;
+  var cards=ks.map(function(k){
+    var s=SUBJECTS[k],p=Store.subjectStats(k),nx=Store.nextLesson(k),op=Store.opened(k),empty=!s.chapters.length;
+    var nextHtml=empty?('<div class="next"><span>لسه</span>مفيش دروس<span class="ar2">›</span></div>'):(nx?('<div class="next"><span>التالي</span>'+lessonLabel(k,nx)+'<span class="ar2">›</span></div>'):('<div class="next"><span>خلصت</span>كل دروس '+s.short+' ✓<span class="ar2">›</span></div>'));
+    return '<a class="scard" href="#s-'+k+'" data-go="s-'+k+'" style="--sc:linear-gradient(90deg,'+s.color+','+s.color+'cc)">'
+     +'<div class="hd"><div class="badge" style="background:'+s.color+'">'+s.badge+'</div><div><h4>'+s.name+'</h4><div class="meta">'+(empty?'المنهج لسه بيتجهز':(n(s.chapters.length)+' فصول · '+n(p.total)+' درس'))+'</div></div></div>'
      +'<div class="prog"><div class="bar"><i style="width:'+p.pct+'%;background:'+s.color+'"></i></div><b>'+n(p.pct)+'٪</b></div>'
-     +'<div class="next"><span>التالي</span>'+nx.code+' '+nx.title+'<span class="ar2">›</span></div>'
-     +'<span class="cta">افتح المادة'+ico('m15 6-6 6 6 6',13)+'</span></a>';}).join('');
-  var queue=ks.slice(0,3).map(function(k,i){var s=SUBJECTS[k];
+     +nextHtml
+     +'<span class="cta">'+(op?'كمّل المادة':'افتح المادة')+ico('m15 6-6 6 6 6',13)+'</span></a>';}).join('');
+  var queue=ks.filter(function(k){return Store.nextLesson(k);}).slice(0,3).map(function(k,i){
+    var s=SUBJECTS[k],nx=Store.nextLesson(k);
     var when=i===0?'٤:٣٠ م':(i===1?'بعدها':'بكرة');
-    return '<div class="qrow"><span class="when">'+when+'</span><div><div class="qt">'+s.today.code+' '+s.today.title+'</div><div class="qm">'+s.short+' · '+n(15+i*5)+' دقيقة</div></div><span class="go">›</span></div>';}).join('');
-  var extra=EXTRA.map(function(e){return '<div class="brow"><span class="rk" style="background:#f4efe2;color:#7a6b4d">'+ico(e.ico,13)+'</span><span class="nm" style="font-weight:700">'+e.name+'</span><span class="pts" style="color:var(--mut);font-weight:600;font-size:11px">'+e.note+'</span></div>';}).join('');
+    return '<div class="qrow"><span class="when">'+when+'</span><div><div class="qt">'+lessonLabel(k,nx)+'</div><div class="qm">'+s.short+'</div></div><span class="go">›</span></div>';}).join('');
+  if(!queue){queue='<div class="qrow" style="border:0"><div><div class="qt">مفيش دروس مستنية</div><div class="qm">افتح أي مادة وابدأ أول درس</div></div></div>';}
+  var extra=extras().map(function(e){return '<div class="brow"><span class="rk" style="background:#f4efe2;color:#7a6b4d">'+ico(e.ico,13)+'</span><span class="nm" style="font-weight:700">'+e.name+'</span><span class="pts" style="color:var(--mut);font-weight:600;font-size:11px">'+e.note+'</span></div>';}).join('');
+  var rk=rankInfo();
   return '<div class="wrap">'+sidebar('all')+'<main>'
-   +topbar('أهلاً '+first(),'السبت ٢٦ ديسمبر · باقي ١٨ يوم على امتحان العربي',null)
-   +'<div class="hero"><div class="hcard s-pr" style="--hc:'+hero.color+'"><span class="lab">'+dot(hero.color)+'درس النهارده · '+hero.short+'</span><h2>'+hero.today.code+' — '+hero.today.title+'</h2><p>'+hero.short+' · '+hero.today.ch+' · '+n(4)+' دروس · '+n(hero.today.q)+' سؤال في بنك الأسئلة</p>'
-   +'<div class="row"><button class="btn acc">ابدأ الدرس</button><button class="btn ghost">أسئلة الدرس</button><button class="btn ghost">وضع التركيز</button></div></div>'
-   +ring(all.pct,hero.color).replace('%LBL%','من المنهج كله').replace('%MINI%','<div class="mini"><div>خلصت<b>'+n(all.d)+' / '+n(all.t)+'</b></div><div>درجة عالية<b>'+n(12)+'</b></div><div>مراجعة<b>'+n(9)+'</b></div></div>')
+   +topbar('أهلاً '+first(),todayAr(),null)
+   +'<div class="hero"><div class="hcard s-pr"><span class="lab">'+dot(hero.color)+'درس النهارده · '+hero.short+'</span><h2>'+hero.today.code+' — '+hero.today.title+'</h2><p>'+hero.short+' · '+hero.today.ch+' · '+n(hero.chapters[hero.li[0]].l)+' دروس</p>'
+   +'<div class="row"><a class="btn acc" href="#s-'+hk+'" data-go="s-'+hk+'">ابدأ الدرس</a>'
+   +(hero.li?('<a class="btn ghost" href="#q-'+hk+'-'+hero.li[0]+'-'+hero.li[1]+'" data-go="q-'+hk+'-'+hero.li[0]+'-'+hero.li[1]+'">أسئلة الدرس</a>'):'<button class="btn ghost">أسئلة الدرس</button>')
+   +(tdone?'<button class="btn ghost" style="opacity:.6">خلصت ✓</button>':'<button class="btn ghost" data-done="today">تم ✓</button>')
+   +'</div></div>'
+   +ring(all.pct,hero.color).replace('%LBL%','من المنهج كله').replace('%MINI%','<div class="mini"><div>خلصت<b>'+n(all.done)+' / '+n(all.total)+'</b></div><div>درجة عالية<b>'+n(0)+'</b></div><div>مراجعة<b>'+n(0)+'</b></div></div>')
    +'</div>'
    +'<div class="sect"><h3>النهارده كمان</h3><a>الخطة كلها ›</a></div><div class="queue">'+queue+'</div>'
-   +'<div class="sect"><h3>موادك</h3><span class="mut" style="font-size:11.5px;font-weight:600">٤ مواد · '+n(all.t)+' درس</span></div>'
+   +'<div class="sect"><h3>موادك</h3><span class="mut" style="font-size:11.5px;font-weight:600">'+n(ks.length)+' مواد · '+n(all.total)+' درس</span></div>'
    +'<div class="sgrid">'+cards+'</div>'
    +'<div class="sect"><h3>مواد مُقررة بره المجموع</h3><span class="mut" style="font-size:11.5px;font-weight:600">مش بتتحسب في ترتيبك</span></div>'
    +'<div class="board" style="padding:6px 14px">'+extra+'</div>'
    +'<div class="stats">'
-   +'<div class="stat"><div class="sq t">'+ico(IC.up)+'</div><div><b>'+n(all.d)+'</b><span>درس خلصتها</span></div></div>'
-   +'<div class="stat"><div class="sq o">'+ico(IC.warn)+'</div><div><b>'+n(41)+'</b><span>خطأ مستني مراجعة</span></div></div>'
-   +'<div class="stat"><div class="sq g">'+ico(IC.trophy)+'</div><div><b>'+n(7)+'</b><span>ترتيبك العام من '+n(412)+'</span></div></div>'
-   +'<div class="stat"><div class="sq p">'+ico(IC.clock)+'</div><div><b>٦.٥ س</b><span>مذاكرة الأسبوع</span></div></div>'
+   +'<div class="stat"><div class="sq t">'+ico(IC.up)+'</div><div><b>'+n(all.done)+'</b><span>درس خلصتها</span></div></div>'
+   +'<div class="stat"><div class="sq o">'+ico(IC.warn)+'</div><div><b>'+n(Store.mcqStats(ks).open)+'</b><span>خطأ مستني مراجعة</span></div></div>'
+   +'<div class="stat"><div class="sq g">'+ico(IC.trophy)+'</div><div><b>'+(rk.rank?n(rk.rank):'—')+'</b><span>'+(BOARD.length?('ترتيبك العام من '+n(boardRows("all").length)):'الترتيب لسه مش متاح')+'</span></div></div>'
+   +'<div class="stat"><div class="sq p">'+ico(IC.clock)+'</div><div><b>'+n(total)+'</b><span>نقطة جمعتها</span></div></div>'
    +'</div></main></div>'+mobnav();
 }
 
 function heroClass(k){return k==='ar'?'s-ar':k==='hi'?'s-hi':k==='en'?'s-en':'s-pr';}
 
-function subjectView(k){
-  var s=SUBJECTS[k], p=prog(k), all=totalPct();
-  var chaps=s.chapters.map(function(c,i){
-    var pct=Math.round(c.d/c.l*100);
-    return '<div class="chap"><div class="cover '+s.cover+'"><span>'+n(c.l)+' دروس</span><b>'+n(i+1)+'</b></div><div class="body"><h4>'+c.n+'</h4>'
-     +'<div class="foot"><span>'+(c.d?'خلصت '+n(c.d):'لسه')+'</span><span>'+n(pct)+'٪</span></div>'
-     +'<div class="bar" style="background:#eee5d4"><i style="width:'+pct+'%;background:'+s.color+'"></i></div></div></div>';}).join('');
-  var revs=s.reviews.map(function(r,i){return '<div class="brow"><span class="rk">'+n(i+1)+'</span>'+r[0]+'<span class="pts">'+n(r[1])+(r[1]>2?' أخطاء':(r[1]>1?' خطأ':' خطأ'))+'</span></div>';}).join('');
-  var chart=s.act.map(function(h,i){var days=['س','ح','ن','ث','ر','خ','ج'];return '<div'+(i===5?' class="hi"':'')+'><i style="height:'+h+'px"></i>'+days[i]+'</div>';}).join('');
-  var unit=s.chapters[0].n.indexOf('Unit')===0||s.chapters[0].n.indexOf('الوحدة')===0?'وحدات':'فصول';
-  return '<div class="wrap">'+sidebar(k)+'<main>'
-   +topbar(s.short,'سنتر المادة · '+n(s.chapters.length)+' '+unit+' · '+n(p.t)+' درس · خلصت '+n(p.d),k)
-   +'<div class="scope">'+dot(s.color)+'بتذاكر <b>'+s.short+'</b> دلوقتي · <a data-go="mowadi">رجوع لكل المواد ›</a></div>'
-   +'<div class="hero"><div class="hcard '+heroClass(k)+'"><span class="lab">'+dot(s.color)+'درس النهارده</span><h2>'+s.today.code+' — '+s.today.title+'</h2><p>'+s.today.ch+' · '+n(4)+' دروس · '+n(s.today.q)+' سؤال في بنك الأسئلة</p>'
-   +'<div class="row"><button class="btn acc">ابدأ الدرس</button><button class="btn ghost">أسئلة الدرس</button><button class="btn ghost">وضع التركيز</button></div></div>'
-   +ring(p.pct,s.color).replace('%LBL%','من '+s.short).replace('%MINI%','<div class="mini"><div>خلصت<b>'+n(p.d)+' / '+n(p.t)+'</b></div><div>درجة عالية<b>'+n(s.hi)+'</b></div><div>مراجعة<b>'+n(s.rev)+'</b></div></div>')
-   +'</div>'
-   +'<div class="stats">'
-   +'<div class="stat"><div class="sq t">'+ico(IC.up)+'</div><div><b>'+n(p.d)+'</b><span>درس خلصتها</span></div></div>'
-   +'<div class="stat"><div class="sq o">'+ico(IC.warn)+'</div><div><b>'+n(s.rev*4+2)+'</b><span>خطأ مستني مراجعة</span></div></div>'
-   +'<div class="stat"><div class="sq g">'+ico(IC.trophy)+'</div><div><b>'+n(s.rank[0])+'</b><span>ترتيبك في '+s.short+' من '+n(s.rank[1])+'</span></div></div>'
-   +'<div class="stat"><div class="sq p">'+ico(IC.clock)+'</div><div><b>'+(p.pct>=40?'٢':'١')+'.٥ س</b><span>مذاكرة الأسبوع</span></div></div>'
-   +'</div>'
-   +'<div class="sect"><h3>'+unit+' '+s.short+'</h3><a>كل الدروس ›</a></div><div class="chaps">'+chaps+'</div>'
-   +'<div class="two"><div class="board"><div class="sect" style="margin:0 0 6px"><h3>مراجعات في '+s.short+'</h3><a>الكل ›</a></div>'+revs+'</div>'
-   +'<div class="board"><div class="sect" style="margin:0"><h3>نشاطك في '+s.short+'</h3><span style="font-size:11px" class="mut">بالدقايق</span></div><div class="chart">'+chart+'</div></div></div>'
-   +'</main></div>'+mobnav();
-}
-
 function boardRows(scope){
-  var userTot=totalPts(), up=(scope==='all')?userTot:SUBJECTS[scope].pts;
+  var userTot=Store.rankTotal();
+  var up=(scope==='all')?Math.floor(userTot):Math.floor(Store.rankPoints(scope));
+  var w=0.24+((scope.charCodeAt(0)+scope.length)%5)*0.012;
   var list=[];
   for(var i=0;i<BOARD.length;i++){
     var r=BOARD[i];
     if(r[0]==='محمد'){continue;}
-    list.push({nm:r[0], pts:(scope==='all')?r[1]:Math.round(up*r[1]/userTot), me:false});
+    list.push({nm:r[0],pts:(scope==='all')?r[1]:Math.round(r[1]*w),me:false});
   }
-  list.push({nm:S.name, pts:up, me:true});
+  list.push({nm:S.name,pts:up,me:true});
   list.sort(function(a,b){return b.pts-a.pts;});
   return list;
 }
 function rankOf(rows){for(var i=0;i<rows.length;i++){if(rows[i].me){return i+1;}}return rows.length;}
+function rankInfo(){
+  var tot=Store.rankTotal();
+  if(!tot){return {rank:null,total:0};}
+  return {rank:rankOf(boardRows('all')),total:tot};
+}
+
+function emptySubject(k){
+  var s=SUBJECTS[k];
+  return '<div class="wrap">'+sidebar(k)+'<main>'
+   +topbar(s.short,'سنتر المادة · المنهج لسه بيتجهز',k)
+   +'<div class="scope">'+dot(s.color)+'بتذاكر <b>'+s.short+'</b> دلوقتي · <a href="#mowadi" data-go="mowadi">رجوع لكل المواد ›</a></div>'
+   +'<div class="board" style="margin-top:6px;padding:30px 18px;text-align:center">'
+   +'<div style="width:54px;height:54px;border-radius:17px;background:#f4efe2;display:grid;place-items:center;margin:0 auto 12px;color:#7a6b4d">'+ico(IC.book,22)+'</div>'
+   +'<h3 style="font-size:17px;font-weight:800">المنهج لسه بيتجهز</h3>'
+   +'<p class="note2" style="max-width:330px;margin:8px auto 0">منهج '+s.name+' هينزل هنا أول ما يترفع. مش بنعرض فصول أو دروس مش حقيقية.</p>'
+   +'</div></main></div>'+mobnav();
+}
+
+function subjectView(k){
+  var s=SUBJECTS[k];
+  if(!s.chapters.length){return emptySubject(k);}
+  var p=Store.subjectStats(k), pts=Math.floor(Store.rankPoints(k)), nx=Store.nextLesson(k);
+  var myErr=Store.mcqWrong([k]).filter(function(r){return !r.rec.r;}).slice(0,3);
+  var errHtml=myErr.length?myErr.map(function(r){
+    return '<a class="brow" style="text-decoration:none;color:inherit" href="#q1-'+r.q.id+'" data-go="q1-'+r.q.id+'"><span class="nm" style="font-weight:700;font-size:12.5px">'+trunc(r.q.q,54)+'</span><span class="pts" style="color:#a3241b;font-weight:800;font-size:11px">'+timesW(r.rec.w)+'</span></a>';
+  }).join(''):'<div class="brow" style="border:0;color:var(--mut);font-size:12.5px">مفيش أخطاء مستنية مراجعة. أول ما تحل أسئلة، أخطاءك هتظهر هنا.</div>';
+  var tdone=Store.isDone(k,s.li[0],s.li[1]);
+  var chaps=s.chapters.map(function(c,i){
+    var cs=Store.chapterStats(k,i);
+    var qn=mcqSafe(k).filter(function(q){return q.ch===i;}).length;
+    return '<div class="chap"><div class="cover '+s.cover+'"><span>'+n(c.l)+' دروس</span><b>'+n(i+1)+'</b></div><div class="body"><h4>'+c.n+'</h4>'
+     +'<div class="foot"><span>'+(cs.done?'خلصت '+n(cs.done):'لسه')+'</span><span>'+n(cs.pct)+'٪</span>'
+     +(qn?'<a class="done" style="text-decoration:none" href="#q-'+k+'-'+i+'" data-go="q-'+k+'-'+i+'">'+n(qn)+' سؤال</a>':'')
+     +(cs.done>=cs.total?'':'<button class="done" data-done="'+k+':'+i+'">تم</button>')
+     +'</div>'
+     +'<div class="bar" style="background:#eee5d4"><i style="width:'+cs.pct+'%;background:'+s.color+'"></i></div></div></div>';}).join('');
+  var chart=[0,0,0,0,0,0,0].map(function(h,i){var days=['س','ح','ن','ث','ر','خ','ج'];return '<div><i style="height:2px"></i>'+days[i]+'</div>';}).join('');
+  var unit=s.chapters[0].n.indexOf('Unit')===0||s.chapters[0].n.indexOf('الوحدة')===0?'وحدات':'فصول';
+  return '<div class="wrap">'+sidebar(k)+'<main>'
+   +topbar(s.short,'سنتر المادة · '+n(s.chapters.length)+' '+unit+' · '+n(p.total)+' درس · خلصت '+n(p.done),k)
+   +'<div class="scope">'+dot(s.color)+'بتذاكر <b>'+s.short+'</b> دلوقتي · <a href="#mowadi" data-go="mowadi">رجوع لكل المواد ›</a></div>'
+   +'<div class="hero"><div class="hcard '+heroClass(k)+'"><span class="lab">'+dot(s.color)+'درس النهارده</span><h2>'+s.today.code+' — '+s.today.title+'</h2><p>'+s.today.ch+' · '+n(s.chapters[s.li[0]].l)+' دروس</p>'
+   +'<div class="row"><button class="btn acc">ابدأ الدرس</button><a class="btn ghost" href="#q-'+k+'-'+s.li[0]+'-'+s.li[1]+'" data-go="q-'+k+'-'+s.li[0]+'-'+s.li[1]+'">أسئلة الدرس</a>'
+   +(tdone?'<button class="btn ghost" style="opacity:.6">خلصت ✓</button>':'<button class="btn ghost" data-done="today">تم ✓</button>')
+   +'</div></div>'
+   +ring(p.pct,s.color).replace('%LBL%','من '+s.short).replace('%MINI%','<div class="mini"><div>خلصت<b>'+n(p.done)+' / '+n(p.total)+'</b></div><div>درجة عالية<b>'+n(0)+'</b></div><div>مراجعة<b>'+n(0)+'</b></div></div>')
+   +'</div>'
+   +'<div class="stats">'
+   +'<div class="stat"><div class="sq t">'+ico(IC.up)+'</div><div><b>'+n(p.done)+'</b><span>درس خلصتها</span></div></div>'
+   +'<div class="stat"><div class="sq o">'+ico(IC.warn)+'</div><div><b>'+n(Store.mcqStats([k]).open)+'</b><span>خطأ مستني مراجعة</span></div></div>'
+   +'<div class="stat"><div class="sq g">'+ico(IC.trophy)+'</div><div><b>'+(pts?n(rankOf(boardRows(k))):'—')+'</b><span>ترتيبك في '+s.short+'</span></div></div>'
+   +'<div class="stat"><div class="sq p">'+ico(IC.chart)+'</div><div><b>'+n(pts)+'</b><span>نقطة في '+s.short+'</span></div></div>'
+   +'</div>'
+   +'<div class="sect"><h3>'+unit+' '+s.short+'</h3><a>كل الدروس ›</a></div><div class="chaps">'+chaps+'</div>'
+   +'<div class="two"><div class="board"><div class="sect" style="margin:0 0 6px"><h3>مراجعات في '+s.short+'</h3><a href="#errors" data-go="errors">الكل ›</a></div>'
+   +errHtml+'</div>'
+   +'<div class="board"><div class="sect" style="margin:0"><h3>نشاطك في '+s.short+'</h3><span style="font-size:11px" class="mut">بالدقايق</span></div><div class="chart">'+chart+'</div>'
+   +'<p class="note2">لسه مفيش نشاط مسجّل في '+s.short+'.</p></div></div>'
+   +'</main></div>'+mobnav();
+}
 
 function leaderboard(sel){
-  var ks=keys(), tot=totalPts(), best=SUBJECTS[bestKey()];
-  var seg='<div class="seg" style="margin-bottom:14px"><a class="'+(sel==='all'?'on':'')+'" data-go="lb-all"><span class="sdot all"></span>كل المواد</a>'
-   +ks.map(function(k){var s=SUBJECTS[k];return '<a class="'+(sel===k?'on':'')+'" data-go="lb-'+k+'">'+dot(s.color)+s.short+'</a>';}).join('')+'</div>';
+  var ks=keys(), tot=Math.floor(Store.rankTotal()), best=null;
+  for(var i=0;i<ks.length;i++){if(!best||Store.rankPoints(ks[i])>Store.rankPoints(best)){best=ks[i];}}
+  var bestPts=best?Math.floor(Store.rankPoints(best)):0;
+  var seg='<div class="seg" style="margin-bottom:14px"><a class="'+(sel==='all'?'on':'')+'" href="#lb-all" data-go="lb-all"><span class="sdot all"></span>كل المواد</a>'
+   +ks.map(function(k){var s=SUBJECTS[k];return '<a class="'+(sel===k?'on':'')+'" href="#lb-'+k+'" data-go="lb-'+k+'">'+dot(s.color)+s.short+'</a>';}).join('')+'</div>';
   var isAll=sel==='all', cur=isAll?null:SUBJECTS[sel];
   var sub=isAll?('الأسبوع التاني · الترم الأول · بتتحدث كل يوم الساعة ١٢'):(cur.short+' · الأسبوع التاني · النقاط في المادة دي بس');
   var rows=boardRows(sel), myRank=rankOf(rows), allRank=rankOf(boardRows('all'));
   var rowsHtml=rows.map(function(r,i){
     return '<div class="brow'+(r.me?' me':'')+'"><span class="rk'+(i===0?' g1':i===1?' g2':i===2?' g3':'')+'">'+(i+1)+'</span><div class="av" style="width:26px;height:26px;font-size:11px">'+r.nm.charAt(0)+'</div><span class="nm">'+(r.me?r.nm+' (انت)':r.nm)+'</span><span class="pts">'+r.pts.toLocaleString('en-US')+'</span></div>';
   }).join('');
-  var max=Math.max.apply(null,ks.map(function(x){return SUBJECTS[x].pts;}));
-  var split=ks.map(function(k){var s=SUBJECTS[k];
-    return '<div class="sp">'+dot(s.color)+s.short+'<span class="bar"><i style="width:'+Math.round(s.pts/max*100)+'%;background:'+s.color+'"></i></span><b>'+n(s.pts)+'</b></div>';}).join('');
+  var max=Math.max.apply(null,ks.map(function(x){return Store.rankPoints(x);}))||1;
+  var split=ks.map(function(k){var s=SUBJECTS[k],v=Math.floor(Store.rankPoints(k));
+    return '<div class="sp">'+dot(s.color)+s.short+'<span class="bar"><i style="width:'+Math.round(v/max*100)+'%;background:'+s.color+'"></i></span><b>'+n(v)+'</b></div>';}).join('');
+  var rkLine=tot?('ترتيبك العام<b>'+n(allRank)+' <i>من '+n(boardRows('all').length)+'</i></b>'):'ترتيبك العام<b>— <i>لسه</i></b>';
+  var subjLine=tot?('ترتيبك في '+(isAll?SUBJECTS[best].short:cur.short)+'<b>'+n(isAll?allRank:myRank)+' <i>من '+n(rows.length)+'</i></b>'):('ترتيبك في '+(isAll?'كل مادة':cur.short)+'<b>— <i>لسه</i></b>');
+  var bestLine=tot?('أحسن مادة<b>'+SUBJECTS[best].short+' <i>'+n(bestPts)+' نقطة</i></b>'):'أحسن مادة<b>— <i>لسه</i></b>';
   return '<div class="wrap">'+sidebar('lb')+'<main>'
-   +'<div class="top"><div class="ttl"><h1>لوحة الشرف</h1><div class="sub">'+sub+'</div></div><div class="topr"><div class="iconbtn">'+ico(IC.bell)+'<span class="dot"></span></div>'+avatar()+'</div></div>'
+   +'<div class="top"><div class="ttl"><h1>لوحة الشرف</h1><div class="sub">'+sub+'</div></div><div class="topr"><div class="iconbtn">'+ico(IC.bell)+'<span class="dot"></span></div>'+logoutBtn()+'</div></div>'
    +seg
    +'<div class="you"><div class="av" style="width:46px;height:46px;font-size:17px">'+first().charAt(0)+'</div>'
-   +'<div class="ranks"><div class="r">ترتيبك العام<b>'+n(allRank)+' <i>من '+n(412)+'</i></b></div>'
-   +'<div class="r">ترتيبك في '+(isAll?best.short:cur.short)+'<b>'+n(isAll?allRank:myRank)+' <i>من '+n(isAll?412:(cur.rank[1]))+'</i></b></div>'
-   +'<div class="r">أحسن مادة<b>'+best.short+' <i>'+n(best.pts)+' نقطة</i></b></div></div>'
+   +'<div class="ranks"><div class="r">'+rkLine+'</div><div class="r">'+subjLine+'</div><div class="r">'+bestLine+'</div></div>'
    +'<div class="tot"><b>'+n(tot)+'</b><span>نقطة في كل المواد</span></div></div>'
-   +'<div class="two"><div class="board"><div class="sect" style="margin:2px 0 8px"><h3>ترتيب '+(isAll?'كل المواد':cur.short)+'</h3><span class="chip" style="background:#eaf3f2;color:#0f6b6e">'+(isAll?'المجموع الكلي':'نقاط '+cur.short+' بس')+'</span></div>'+rowsHtml+'</div>'
+   +'<div class="two"><div class="board"><div class="sect" style="margin:2px 0 8px"><h3>ترتيب '+(isAll?'كل المواد':cur.short)+'</h3><span class="chip" style="background:#eaf3f2;color:#0f6b6e">'+(isAll?'المجموع الكلي':'نقاط '+cur.short+' بس')+'</span></div>'+rowsHtml
+   +(BOARD.length?'':'<div class="brow" style="border:0;color:var(--mut);font-size:12px">لسه مفيش طلاب تانيين على المنصة. الترتيب بيبدأ يظهر أول ما يدخل غيرك.</div>')
+   +'</div>'
    +'<div class="board"><div class="sect" style="margin:2px 0 10px"><h3>نقاطك في كل مادة</h3><span style="font-size:11px" class="mut">بتجمع = ترتيبك العام</span></div>'
    +'<div class="split">'+split+'<div class="tot2"><span>المجموع</span><span>'+n(tot)+' نقطة</span></div></div>'
-   +'<div class="howto"><div class="hh">النقاط بتتحسب إزاي</div><div class="hr"><span>درس كامل</span><b>+٢٠</b></div><div class="hr"><span>سؤال صح من أول مرة</span><b>+٢</b></div><div class="hr"><span>مراجعة خطأ قديم</span><b>+٥</b></div></div>'
-   +'<p class="note2">لوحة كل مادة بتحسب نقاط المادة دي لوحدها. الترتيب العام بيجمع نقاط المواد الأربعة: انت '+n(isAll?allRank:myRank)+' في '+(isAll?best.short:cur.short)+'، و'+n(allRank)+' عام.</p></div></div>'
+   +'<div class="howto"><div class="hh">النقاط بتتحسب إزاي</div><div class="hr"><span>درس كامل</span><b>+٢٠</b></div><div class="hr"><span>سؤال صح من أول مرة</span><b>+٢</b></div><div class="hr"><span>صح في مراجعة سؤال غلطت فيه</span><b>+١</b></div><div class="hr"><span>إجابة غلط</span><b>٠</b></div><div class="hr"><span>سؤال مقالي (تقدير آلي)</span><b>نص الدرجة</b></div></div>'
+   +'<p class="note2" style="margin-top:8px"><b>القاعدة كاملة:</b> صح من أول مرة +٢ · صح في مراجعة سؤال غلطت فيه +١ · غلط ٠ · والسؤال الواحد أقصى حاجة يدّيها نقطتين. المقالي بيدخل بنص وزنه.</p>'
+   +'<p class="note2">'+(BOARD.length?('لوحة كل مادة بتحسب نقاط المادة دي لوحدها. الترتيب العام بيجمع نقاط موادك الأربعة.'+(tot?' انت '+n(allRank)+' عام.':' لسه محتاج تخلّص دروس عشان تدخل الترتيب.')):'لوحة كل مادة بتحسب نقاط المادة دي لوحدها. لسه مفيش طلاب تانيين على المنصة، فالترتيب الحقيقي هيبدأ أول ما يدخل غيرك.')+'</p></div></div>'
    +'</main></div>'+mobnav();
 }
 
@@ -911,6 +2536,10 @@ function wireLinks(){
 function paint(){
   var html='';
   if(ROUTE==='mowadi'){html=mowadi();}
+  else if(ROUTE==='bank'){html=bank();}
+  else if(ROUTE==='errors'){html=errorsView();}
+  else if(ROUTE.indexOf('q-')===0||ROUTE.indexOf('q1-')===0){html=quizView(ROUTE);}
+  else if(ROUTE.indexOf('e-')===0){html=essayView(ROUTE.slice(2));}
   else if(ROUTE.indexOf('s-')===0){html=subjectView(ROUTE.slice(2));}
   else if(ROUTE.indexOf('lb-')===0){html=leaderboard(ROUTE.slice(3));}
   APP.innerHTML='<section class="view active" id="view-'+ROUTE+'">'+html+'</section>';
@@ -918,12 +2547,18 @@ function paint(){
 }
 
 function show(id){
-  var keysAll=keys();
-  var ok=(id==='login'||id==='signup'||id==='mowadi'||id==='lb-all');
-  if(id.indexOf('s-')===0){ok=keysAll.indexOf(id.slice(2))>=0;}
-  if(id.indexOf('lb-')===0&&id!=='lb-all'){ok=keysAll.indexOf(id.slice(3))>=0;}
-  if(!ok){id='mowadi';}
+  S=Store.profile();
+  var ksAll=keys();
+  var ok=(id==='login'||id==='signup'||id==='mowadi'||id==='lb-all'||id==='bank'||id==='errors');
+  if(id.indexOf('e-')===0){ok=!!essayById(id.slice(2));}
+  if(id.indexOf('q-')===0||id.indexOf('q1-')===0){ok=quizRouteOK(id);}
+  if(id.indexOf('s-')===0){ok=ksAll.indexOf(id.slice(2))>=0;}
+  if(id.indexOf('lb-')===0&&id!=='lb-all'){ok=ksAll.indexOf(id.slice(3))>=0;}
+  if(!ok){id=S?'mowadi':'login';}
+  if(!S&&id!=='login'&&id!=='signup'){id='login';}
+  if(S&&(id==='login'||id==='signup')){id='mowadi';}
   ROUTE=id;
+  if(id.indexOf('s-')===0){Store.markOpened(id.slice(2));}
   var views=document.querySelectorAll('.view');
   for(var i=0;i<views.length;i++){
     if(views[i].id==='view-login'){views[i].classList.toggle('active',id==='login');}
@@ -935,12 +2570,45 @@ function show(id){
   var f=document.getElementById('forgot');if(f){f.classList.remove('open');}
   try{history.replaceState(null,'','#'+id);}catch(e){}
   window.scrollTo(0,0);
-  if(id==='signup'){syncSignup();}
+  if(id==='signup'){syncSignup();pwHint();}
+}
+
+/* ---------- network notice ---------- */
+function netbar(msg){
+  var b=document.getElementById('netbar');
+  if(!b){return;}
+  if(!msg){b.style.display='none';b.textContent='';return;}
+  b.textContent=msg;b.style.display='block';
+}
+function showNet(msg){netbar(msg);}
+function hideNet(){netbar('');}
+function loginNet(msg){
+  var n=document.getElementById('li-net');
+  if(!n){return;}
+  if(!msg){n.style.display='none';n.textContent='';return;}
+  n.textContent=msg;n.style.display='block';
 }
 
 /* ---------- signup ---------- */
-var D={track:'eng',spec:'cs'};
+var D={grade:'g2',track:'eng',spec:'cs'};
 function syncSignup(){
+  var gr=document.querySelectorAll('#grades .track');
+  for(var g=0;g<gr.length;g++){
+    var gon=gr[g].getAttribute('data-grade')===D.grade;
+    gr[g].classList.toggle('on',gon);
+    gr[g].setAttribute('aria-pressed',gon?'true':'false');
+  }
+  var isG1=D.grade==='g1';
+  var tf=document.getElementById('track-fld'),sf=document.getElementById('spec-fld');
+  if(tf){tf.style.display=isG1?'none':'block';}
+  if(sf){sf.style.display=isG1?'none':'block';}
+  var note=document.getElementById('su-note');
+  if(note){
+    note.textContent=isG1
+      ?'أولى ثانوي: ٦ مواد في المجموع (عربي، لغة أولى، تاريخ، رياضيات، علوم متكاملة، فلسفة ومنطق). التربية الدينية واللغة الثانية والبرمجة والتربية الرياضية بره المجموع.'
+      :'تانية بكالوريا: ٤ مواد في المجموع (عربي، لغة أولى، تاريخ، ومادة تخصصك). الثقافة المالية بره المجموع، والتربية الرياضية نشاط إجباري.';
+  }
+  if(isG1){return;}
   var tr=document.querySelectorAll('#tracks .track');
   for(var i=0;i<tr.length;i++){
     var on=tr[i].getAttribute('data-track')===D.track;
@@ -952,32 +2620,109 @@ function syncSignup(){
   document.getElementById('specbox').innerHTML=specs.map(function(k){
     var s=SUBJECTS[k];
     return '<button type="button" class="track'+(D.spec===k?' on':'')+'" data-spec="'+k+'" aria-pressed="'+(D.spec===k?'true':'false')+'">'
-     +'<span class="trbadge" style="background:'+s.color+'">'+s.badge+'</span><span class="trtxt"><b>'+s.name+'</b><span>'+n(s.chapters.length)+' فصول · '+n(prog(k).t)+' درس</span></span><span class="tick2">✓</span></button>';}).join('');
+     +'<span class="trbadge" style="background:'+s.color+'">'+s.badge+'</span><span class="trtxt"><b>'+s.name+'</b><span>'+n(s.chapters.length)+' فصول · '+n(s.chapters.reduce(function(a,c){return a+c.l;},0))+' درس</span></span><span class="tick2">✓</span></button>';}).join('');
   var hint=document.getElementById('spec-hint');
   if(hint){hint.textContent='مادة التخصص في '+trackOf(D.track).short+': '+specs.map(function(k){return SUBJECTS[k].name;}).join(' أو ')+'.';}
 }
-
+function err(msg){
+  var e=document.getElementById('su-err');
+  e.textContent=msg;e.style.display='block';
+}
 function createAccount(){
+  if(Store.isBusy()){return;}
   var name=(document.getElementById('su-name').value||'').trim();
-  var phone=(document.getElementById('su-phone').value||'').replace(/\D/g,'');
+  var phone=Store.normPhone(document.getElementById('su-phone').value);
   var pass=document.getElementById('su-pass').value||'';
-  var err=document.getElementById('su-err');
-  var msg='';
-  if(name.length<3){msg='اكتب اسمك بالكامل.';}
-  else if(phone.length!==10||phone.charAt(0)!=='1'){msg='رقم الموبايل ١٠ أرقام بعد +20، ويبدأ بـ ١.';}
-  else if(pass.length<6){msg='كلمة السر ٦ حروف أو أرقام على الأقل.';}
-  else if(!D.track){msg='اختار مسارك.';}
-  else if(!D.spec){msg='اختار مادة التخصص.';}
-  if(msg){err.textContent=msg;err.style.display='block';return;}
-  err.style.display='none';
-  S={name:name,phone:phone,track:D.track,spec:D.spec};
-  try{localStorage.setItem('mzakra-student',JSON.stringify(S));}catch(e){}
-  show('mowadi');
+  if(name.length<3){err('اكتب اسمك بالكامل.');return;}
+  if(phone.length!==10||phone.charAt(0)!=='1'){err('رقم الموبايل ١٠ أرقام بعد +20، ويبدأ بـ ١.');return;}
+  if(pass.length<8){err('كلمة السر لازم ٨ حروف على الأقل.');return;}
+  if(!D.grade){err('اختار صفك.');return;}
+  if(D.grade==='g2'&&!D.track){err('اختار مسارك.');return;}
+  if(D.grade==='g2'&&!D.spec){err('اختار مادة التخصص.');return;}
+  err('جارٍ إنشاء الحساب…');
+  document.getElementById('su-err').style.color='var(--mut)';
+  document.getElementById('su-err').style.background='#f4efe2';
+  Store.signUp({name:name,phone:phone,password:pass,grade:D.grade,track:D.grade==='g2'?D.track:'',spec:D.grade==='g2'?D.spec:''}).then(function(r){
+    var e=document.getElementById('su-err');
+    e.style.color='';e.style.background='';
+    if(!r.ok){err(r.error);return;}
+    e.style.display='none';
+    S=Store.profile();
+    hideNet();
+    show('mowadi');
+  });
+}
+function doLogin(){
+  if(Store.isBusy()){return;}
+  var e=document.getElementById('li-err');
+  var phone=Store.normPhone(document.getElementById('li-phone').value);
+  var pass=document.getElementById('li-pass').value||'';
+  if(!phone){e.textContent='اكتب رقم الموبايل.';e.style.display='block';return;}
+  if(!pass){e.textContent='اكتب كلمة السر.';e.style.display='block';return;}
+  e.textContent='جارٍ الدخول…';e.style.display='block';
+  Store.signIn(phone,pass).then(function(r){
+    if(!r.ok){
+      if(r.error.indexOf('مفيش اتصال')===0){loginNet('الدخول محتاج اتصال بالنت. اتأكد إنك متصل وجرّب تاني.');}
+      e.style.display='block';
+      if(r.code&&r.code.indexOf('invalid_credentials')>=0){
+        e.innerHTML='الرقم أو كلمة السر غلط. لو معندكش حساب، <a href="#signup" data-go="signup">اضغط سجّل</a>';
+      }else{
+        e.textContent=r.error;
+      }
+      return;
+    }
+    e.style.display='none';
+    loginNet('');
+    S=Store.profile();
+    hideNet();
+    show('mowadi');
+  });
+}
+function markDone(spec){
+  if(spec==='today'){
+    Store.markDone(S.spec,SUBJECTS[S.spec].li[0],SUBJECTS[S.spec].li[1],20);
+  }else{
+    var parts=spec.split(':'),k=parts[0],ci=+parts[1];
+    for(var li=0;li<SUBJECTS[k].chapters[ci].l;li++){
+      if(!Store.isDone(k,ci,li)){Store.markDone(k,ci,li,20);break;}
+    }
+  }
+  show(ROUTE);
+  Store.syncProgress().then(function(ok){
+    if(!ok){showNet('التقدم اتحفظ على الجهاز بس مش اترفع للسيرفر. جرّب تفتح الصفحة تاني لما النت يرجع.');}
+    else{hideNet();}
+  });
 }
 
 function onClick(e){
   var el=e.target;
   if(!el.closest){return;}
+  if(el.closest('[data-logout]')){
+    e.preventDefault();
+    Store.signOut().then(function(){
+      S=null;hideNet();loginNet('');
+      show('login');
+      var le=document.getElementById('li-err');if(le){le.style.display='none';}
+    });
+    return;
+  }
+  var done=el.closest('[data-done]');
+  if(done){e.preventDefault();markDone(done.getAttribute('data-done'));return;}
+  if(el.closest('#e-submit')){e.preventDefault();submitEssayNow();return;}
+  var optEl=el.closest('[data-opt]');
+  if(optEl){e.preventDefault();answerMcq(+optEl.getAttribute('data-opt'));return;}
+  if(el.closest('[data-qnext]')){e.preventDefault();quizNext();return;}
+  if(el.closest('[data-qreset]')){e.preventDefault();quizReset();return;}
+  var mtEl=el.closest('[data-mtype]');
+  if(mtEl){MCQ_FILTER=mtEl.getAttribute('data-mtype');BANK_MODE='mcq';}
+  var qmEl=el.closest('[data-qmode]');
+  if(qmEl){BANK_MODE=qmEl.getAttribute('data-qmode');}
+  var erEl=el.closest('[data-err]');
+  if(erEl){ERR_FILTER=erEl.getAttribute('data-err');}
+  var grBtn=el.closest('[data-grade]');
+  if(grBtn&&document.getElementById('grades')&&document.getElementById('grades').contains(grBtn)){
+    D.grade=grBtn.getAttribute('data-grade');syncSignup();return;
+  }
   var specBtn=el.closest('[data-spec]');
   if(specBtn&&document.getElementById('specbox')&&document.getElementById('specbox').contains(specBtn)){
     D.spec=specBtn.getAttribute('data-spec');syncSignup();return;
@@ -987,6 +2732,9 @@ function onClick(e){
     D.track=trBtn.getAttribute('data-track');syncSignup();return;
   }
   if(el.closest('#su-submit')){e.preventDefault();createAccount();return;}
+  if(el.closest('#li-submit')){e.preventDefault();doLogin();return;}
+  var et=el.closest('[data-etype]');
+  if(et){ESSAY_FILTER=et.getAttribute('data-etype');BANK_MODE='essay';}
   var t=el.closest('[data-go],[data-open],[data-close],[data-toggle]');
   if(t){
     if(t.hasAttribute('data-go')){show(t.getAttribute('data-go'));return;}
@@ -999,6 +2747,15 @@ function onClick(e){
     if(!box){document.body.classList.remove('pick');}
   }
 }
+function pwHint(){
+  var f=document.getElementById('su-pass'),h=document.getElementById('su-pwhint');
+  if(!f||!h){return;}
+  h.classList.toggle('on',f.value.length>=8);
+}
+document.addEventListener('input',function(e){
+  if(e.target&&e.target.id==='su-pass'){pwHint();}
+  if(e.target&&e.target.id==='e-text'){essayCount();}
+});
 document.addEventListener('click',onClick);
 
 window.addEventListener('hashchange',function(){
@@ -1013,16 +2770,45 @@ document.addEventListener('keydown',function(e){
   }
 });
 
-try{
-  var saved=localStorage.getItem('mzakra-student');
-  if(saved){var o=JSON.parse(saved);if(o&&o.track&&o.spec){S=o;D={track:o.track,spec:o.spec};}}
-}catch(e){}
+/* ---------- boot ---------- */
+window.onStoreOffline=function(){
+  showNet('مفيش اتصال بالسيرفر — الأرقام اللي على الشاشة آخر حاجة محفوظة على الجهاز.');
+};
+window.addEventListener('offline',function(){
+  loginNet('الدخول محتاج اتصال بالنت. الصفحة شغالة، بس مفيش اتصال بالسيرفر دلوقتي.');
+});
+window.addEventListener('online',function(){ loginNet(''); });
 
+Store.bind(function(){return S;},function(){return keys();});
+(function(){
+  var bad=essayIssues();
+  if(bad.length){console.error('بنك الأسئلة المقالية فيه مشاكل: '+bad.join(' | '));}
+})();
+(function(){
+  var bad=mcqIssues();
+  if(bad.length){console.error('أسئلة الاختيار من متعدد فيها مشاكل: '+bad.join(' | '));}
+})();
+S=Store.profile();
 (function(){
   var h=(location.hash||'').replace(/^#/,'');
-  if(h==='signup'){D={track:S.track,spec:S.spec};show('signup');}
-  else if(h&&h!=='login'){show(h);}
-  else{show('login');}
+  var bootHash=h;
+  var hasSession=!!Store.session();
+  if(hasSession&&S){show(h&&h!=='login'&&h!=='signup'?h:'mowadi');}
+  else{show(h==='signup'?'signup':'login');}
+  if(!navigator.onLine){loginNet('الدخول محتاج اتصال بالنت. الصفحة شغالة، بس مفيش اتصال بالسيرفر دلوقتي.');}
+  Store.restore().then(function(r){
+    S=Store.profile();
+    if(S){
+      if(r.reason==='offline'){showNet('مفيش اتصال بالسيرفر — بتشوف آخر حاجة محفوظة على الجهاز.');}
+      else{hideNet();}
+      if(ROUTE==='login'||ROUTE==='signup'){show(bootHash||'mowadi');}
+      else{show(ROUTE);}
+      return;
+    }
+    if(r.reason==='expired'){loginNet('الجلسة انتهت. ادخل تاني برقمك وكلمة السر.');show('login');return;}
+    if(r.reason==='offline'){loginNet('الدخول محتاج اتصال بالنت. الصفحة شغالة، بس مفيش اتصال بالسيرفر دلوقتي.');}
+    if(ROUTE!=='signup'){show('login');}
+  });
 })();
 
 </script>
